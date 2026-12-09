@@ -1,0 +1,4 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import {reason,RULES} from '../explorer/reasoning.mjs';
+const args=process.argv.slice(2);if(args.length===1&&args[0]==='--rules'){console.log(JSON.stringify(RULES,null,2));}else{
+ const [rule,subject,object,flag]=args;if(args.length<3||args.length>4||flag!==undefined&&flag!=='--include-proposed'){console.error('Usage: node scripts/reason_graph.mjs <rule> <subject ID> <object ID> [--include-proposed]');process.exitCode=2;}else{const bytes=fs.readFileSync(new URL('../graph/graph.json',import.meta.url));const g=JSON.parse(bytes.toString('utf8'));g.graph_sha256=createHash('sha256').update(bytes).digest('hex');const r=reason(g,{rule,subject,object,include_proposed:flag==='--include-proposed'});console.log(JSON.stringify(r,null,2));if(r.status==='invalid')process.exitCode=2;}
+}

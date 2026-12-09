@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 — 2026-12-09 (proposed Knowledge Reasoning)
+
+- Add four bounded, versioned graph-metadata inference rules and typed premise validation. Preserve exact premise edges, proposal labels, unknown/invalid distinction, deterministic witnesses and review/authority boundaries.
+- Add a separate three-language reasoning page with theme continuity and proof JSON export, plus a local CLI. Preserve existing search, MCP contract and graph relationships.
+- Add 28 unit tests, 20 graph regression queries, browser smoke and proof fidelity checks before Pages deployment.
+- Expand public policy to 25 inputs and deployed files to 13; keep main-only deploy and original data.
+
 ## 0.5.0 — 2026-12-09 (proposed Connected Intelligence)
 
 - Add six read-only local MCP stdio tools over a version-pinned public snapshot, with SHA-256 and document hash checks, input validation and candidate opt-in.

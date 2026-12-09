@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated graph-metadata rule regression cases, not legal reasoning accuracy.",
+  "cases": [
+    {"id":"r01","rule":"shared_domain","subject":"service:cases","object":"service:claimscheck","expected":"supported","verification":"registered_metadata","witness":["domain:work"]},
+    {"id":"r02","rule":"shared_domain","subject":"service:claimscheck","object":"service:cases","expected":"supported","verification":"registered_metadata","witness":["domain:work"]},
+    {"id":"r03","rule":"shared_domain","subject":"service:cases","object":"service:ai-invention-office","expected":"unknown"},
+    {"id":"r04","rule":"shared_domain","subject":"service:logos-01","object":"service:peq-rule-engine","expected":"unknown"},
+    {"id":"r05","rule":"shared_domain","subject":"service:logos-01","object":"service:peq-rule-engine","include_proposed":true,"expected":"supported","verification":"proposed","witness":["domain:intelligence","domain:research"]},
+    {"id":"r06","rule":"technology_concept","subject":"service:marie-control","object":"concept:evidence","expected":"supported","verification":"registered_metadata","witness":["service:peq-rule-engine"]},
+    {"id":"r07","rule":"technology_concept","subject":"service:marie-control","object":"concept:fact","expected":"supported","verification":"registered_metadata","witness":["service:peq-rule-engine"]},
+    {"id":"r08","rule":"technology_concept","subject":"service:marie-control","object":"concept:rule","expected":"supported","verification":"registered_metadata","witness":["service:peq-rule-engine"]},
+    {"id":"r09","rule":"technology_concept","subject":"service:marie-control","object":"concept:hitl","expected":"unknown"},
+    {"id":"r10","rule":"technology_concept","subject":"service:logos-01","object":"concept:evidence","include_proposed":true,"expected":"unknown"},
+    {"id":"r11","rule":"concept_ancestor","subject":"concept:evidence","object":"concept:knowledge-artifact","expected":"unknown"},
+    {"id":"r12","rule":"concept_ancestor","subject":"concept:evidence","object":"concept:knowledge-artifact","include_proposed":true,"expected":"supported","verification":"proposed"},
+    {"id":"r13","rule":"concept_ancestor","subject":"concept:knowledge-artifact","object":"concept:evidence","include_proposed":true,"expected":"unknown"},
+    {"id":"r14","rule":"concept_ancestor","subject":"concept:fact","object":"concept:knowledge-artifact","include_proposed":true,"expected":"supported","verification":"proposed"},
+    {"id":"r15","rule":"agent_domain","subject":"agent:marie","object":"domain:work","expected":"supported","verification":"registered_metadata","witness":["service:marie-control"]},
+    {"id":"r16","rule":"agent_domain","subject":"agent:marie","object":"domain:network","expected":"unknown"},
+    {"id":"r17","rule":"agent_domain","subject":"agent:quri","object":"domain:work","expected":"supported","verification":"registered_metadata","witness":["service:quri-reviewer","service:quri-checklist"]},
+    {"id":"r18","rule":"shared_domain","subject":"service:cases","object":"service:cases","expected":"invalid"},
+    {"id":"r19","rule":"shared_domain","subject":"service:cases","object":"concept:evidence","expected":"invalid"},
+    {"id":"r20","rule":"shared_domain","subject":"service:cases","object":"service:nonexistent","expected":"unknown"}
+  ]
+}
