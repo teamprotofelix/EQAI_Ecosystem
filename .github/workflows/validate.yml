@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Main runs share a group; PR runs cannot cancel or deploy main builds.
+concurrency:
+  group: ecosystem-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -63,3 +67,34 @@ jobs:
             python -m playwright install chromium
             python scripts/smoke_explorer.py --site "$RUNNER_TEMP/eqai-explorer"
           fi
+
+      - name: Build public Explorer (reviewed input policy)
+        run: python scripts/build_explorer.py --public --output "$RUNNER_TEMP/eqai-pages"
+      - name: Browser smoke test (public snapshot)
+        run: |
+          if command -v google-chrome >/dev/null 2>&1; then
+            python scripts/smoke_explorer.py --site "$RUNNER_TEMP/eqai-pages" --browser "$(command -v google-chrome)"
+          else
+            python scripts/smoke_explorer.py --site "$RUNNER_TEMP/eqai-pages"
+          fi
+      - name: Upload validated Pages artifact
+        if: github.repository == 'teamprotofelix/EQAI_Ecosystem' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/eqai-pages
+  deploy:
+    name: Deploy Explorer to GitHub Pages
+    needs: validate
+    if: github.repository == 'teamprotofelix/EQAI_Ecosystem' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated artifact
+        id: deployment
+        uses: actions/deploy-pages@v4
