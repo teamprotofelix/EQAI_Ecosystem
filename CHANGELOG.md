@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-12-09 (proposed Ecosystem Explorer release)
+
+- Add a responsive, read-only static knowledge map, node directory, bilingual metadata search, scope and relationship filters, explanatory path search and document reader.
+- Add a deterministic, allowlisted review snapshot builder with SHA-256 manifest and browser integrity verification; export the current relation scope without document bodies or service URLs.
+- Preserve existing graph nodes, edges, registry, ontology, charter and schema contracts; advance the graph ecosystem version to 0.3.0 only.
+- Retain the SHA-1/SHA-256 CI checkout guard and existing validation; add Python build tests, Node graph tests an isolated review build and a browser smoke test.
+- No public deployment, live service integration, portal modification or production authorization.
+
 ## 0.2.0 — 2026-12-09 (proposed Structured Knowledge release)
 
 - Enrich concept vocabulary with bilingual labels, kinds, scope and local references; preserve all existing IDs.

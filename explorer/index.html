@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>EQAI Ecosystem Explorer</title>
+<link rel="stylesheet" href="styles.css"><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="EQAI Ecosystem Explorer 홈"><span class="logo" aria-hidden="true">EQ<span>AI</span></span><span class="brand-text">ECOSYSTEM<span>EXPLORER</span></span></a><div class="top-actions"><span class="version" id="version">v—</span><a class="portal-link" href="https://eqai.moip.ai.kr/" target="_blank" rel="noopener noreferrer">서비스 허브 ↗</a></div></div></header>
+<main id="main" class="shell">
+<section class="hero"><div class="eyebrow"><span class="dot"></span> KNOWLEDGE ATLAS <span class="preview-tag">검토용 스냅샷</span></div><h1>지식과 지능이<br><span>연결되는 세계.</span></h1><p>EQAI의 서비스, 에이전트, 개념과 연구의 관계를 탐색합니다. 운영 서비스의 실행 공간이 아닌, 생태계의 지식 지도입니다.</p><div id="metrics" class="metrics" aria-live="polite"><span>스냅샷 로딩 중…</span></div></section>
+<div class="notice" role="status" id="status">데이터를 확인하는 중입니다.</div>
+<noscript><p class="notice">Explorer를 사용하려면 JavaScript를 활성화해야 합니다.</p></noscript>
+<section id="workspace" hidden>
+<nav class="tabs" aria-label="탐색 모드"><button id="graph-tab" type="button" aria-pressed="true">지식 지도</button><button id="docs-tab" type="button" aria-pressed="false">문서 아카이브</button><button id="about-tab" type="button" aria-pressed="false">스냅샷 정보</button></nav>
+<section id="graph-panel" aria-label="지식 지도">
+<div class="section-label"><h2>생태계 영역</h2><span>영역을 선택해 관계를 탐색하세요</span></div><div id="domains" class="domains"></div>
+<div class="explore-layout">
+<aside class="panel directory"><div class="panel-heading"><div class="kicker">01 / DIRECTORY</div><h2>노드 탐색</h2></div>
+<label for="search">통합 검색</label><input id="search" type="search" placeholder="예: 큐리, Evidence, Marie" autocomplete="off">
+<div class="filters"><div><label for="kind">유형</label><select id="kind"><option value="all">전체</option><option value="service">서비스</option><option value="concept">개념</option><option value="agent">에이전트</option><option value="domain">영역</option></select></div><div><label for="domain">영역 분류</label><select id="domain"><option value="all">전체</option></select></div></div>
+<label for="verification">표시 관계</label><select id="verification"><option value="all">전체 관계</option><option value="classification">설계 분류</option><option value="source_described">출처 기술</option><option value="proposed">연계 제안</option></select>
+<label class="check"><input id="proposed" type="checkbox"> 제안 관계·후보 서비스 포함</label><p class="hint">기본값은 제안 관계와 후보 서비스를 제외합니다.</p>
+<div class="list-head"><strong id="result-count" aria-live="polite">0개</strong><button id="reset" class="text-button" type="button">초기화</button></div><div id="node-list" class="node-list" aria-label="검색 결과"></div>
+</aside>
+<section class="panel map-panel" aria-label="선택 노드의 관계도"><div class="panel-heading"><div class="kicker">02 / KNOWLEDGE MAP</div><h2 id="map-title">관계 지도</h2><p class="hint">선택 노드와 직접 연결된 관계를 표시합니다.</p></div>
+<div class="legend"><span><i class="line-key classification"></i> 설계 분류</span><span><i class="line-key source_described"></i> 출처 기술</span><span><i class="line-key proposed"></i> 연계 제안</span></div>
+<div class="map-wrap"><svg id="map" viewBox="0 0 680 490" role="group" aria-labelledby="map-caption"><title id="map-caption">선택 노드 주변의 관계도</title></svg></div><div id="map-summary" class="map-summary"></div>
+<div class="path-box"><h3>관계 경로 찾기</h3><p class="hint">현재 선택에서 목표까지의 무방향 최단 경로입니다. 실행 흐름이 아닙니다.</p><label for="path-target">목표 노드</label><div class="path-controls"><select id="path-target"></select><button id="path-find" type="button" class="primary">찾기</button></div><div id="path-result" aria-live="polite" class="path-result"></div></div></section>
+<aside class="panel detail" aria-label="노드 상세"><div class="panel-heading"><div class="kicker">03 / INSPECTOR</div><h2>노드 상세</h2></div><div id="detail"></div><div class="section-label detail-label"><h3>직접 연결</h3><span id="relation-count"></span></div><div id="relations" class="relations"></div></aside>
+</div></section>
+<section id="docs-panel" hidden aria-label="문서 아카이브"><div class="doc-layout"><aside class="panel doc-nav"><div class="kicker">LIBRARY / 01</div><h2>생태계 문서</h2><label for="doc-search">문서 내용 검색</label><input id="doc-search" type="search" placeholder="제목·본문 검색"><div id="doc-count" class="hint" aria-live="polite"></div><div id="doc-list"></div></aside><article class="panel reader" id="reader" aria-label="선택 문서"></article></div></section>
+<section id="about-panel" hidden aria-label="스냅샷 정보"><div class="panel about"><div class="kicker">PROVENANCE / 01</div><h2>검증과 출처</h2><div id="about"></div><button id="export" class="primary" type="button">현재 관계 범위 JSON 내보내기</button><p class="hint">현재 관계 표시 범위만 내보냅니다. 문서·서비스 URL·권한 정보는 포함하지 않습니다. 검색어·유형·영역은 목록 필터일 뿐 내보내기 범위를 제한하지 않습니다.</p></div></section>
+</section></main>
+<footer class="footer"><span>EQAI ECOSYSTEM · KNOWLEDGE / INTELLIGENCE / HUMAN JUDGMENT</span><span>읽기 전용 · 실제 가용성 미검증 · 공개 배포 승인 필요</span></footer>
+</body></html>

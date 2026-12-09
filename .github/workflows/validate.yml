@@ -9,7 +9,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     env:
       EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
@@ -44,3 +44,22 @@ jobs:
       - run: python scripts/render_catalog.py --check
       - run: python scripts/build_graph.py --check
       - run: python -m unittest discover -s tests -v
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Explorer JavaScript
+        run: |
+          node --check explorer/app.mjs
+          node --check explorer/model.mjs
+          node --test tests/explorer.test.mjs
+      - name: Build isolated review snapshot
+        run: python scripts/build_explorer.py --output "$RUNNER_TEMP/eqai-explorer"
+      - name: Browser smoke test
+        run: |
+          python -m pip install playwright==1.57.0
+          if command -v google-chrome >/dev/null 2>&1; then
+            python scripts/smoke_explorer.py --site "$RUNNER_TEMP/eqai-explorer" --browser "$(command -v google-chrome)"
+          else
+            python -m playwright install chromium
+            python scripts/smoke_explorer.py --site "$RUNNER_TEMP/eqai-explorer"
+          fi

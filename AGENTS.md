@@ -17,3 +17,9 @@ For a change, report scope, source/commit, files, decisions, tests, risk, open i
 - Read [ontology/README.md](ontology/README.md), [graph/README.md](graph/README.md) and [Fact–Rule–Evidence](standards/fact-rule-evidence.md) before graph edits. Use typed IDs (`service:`, `concept:`, `agent:`, `domain:`); do not merge identical local IDs across namespaces.
 - Keep proposed links separate from source-described links; do not infer permissions, service integration or official legal conclusions from graph traversal. Candidate nodes are excluded by default from queries.
 - Do not hand-edit `graph/graph.json`: regenerate via `python scripts/build_graph.py` and run `python scripts/build_graph.py --check` in addition to existing checks. Examples must be synthetic; no real case records. Follow schema migration notes in [v0.2.0 release](releases/v0.2.0.md).
+
+## Ecosystem Explorer (v0.3)
+
+- Read [Explorer guide](explorer/README.md) and [v0.3.0 release](releases/v0.3.0.md). Keep the Explorer read-only, independent of portal deployment, and based on local versioned metadata. Never publish the entire source repository or its build output without explicit publication approval.
+- Build with `python scripts/build_explorer.py`. Preserve the document and metadata allowlist, same-origin static fetches, strict text rendering, explicit proposed/candidate scope, and fail-closed SHA-256 consistency check. A hash is not a signature; a visibility filter is not access control.
+- Run `node --test tests/explorer.test.mjs`, the new Python build tests, and the browser smoke test when available. The static output `.build/` is generated and ignored. Retain the existing checkout commit guard and CI checks. Report any browser, hosting, accessibility or runtime checks not performed.

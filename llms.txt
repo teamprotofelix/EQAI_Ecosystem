@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.2.0 Structured Knowledge release. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.3.0 Ecosystem Explorer release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -28,4 +28,10 @@
 - [Graph guide](graph/README.md): reproducible graph and query examples
 - [Graph JSON](graph/graph.json): generated, no execution authorization
 - [Synthetic evidence contract](standards/fact-rule-evidence.md): traceable synthetic examples only
-- [Release notes](releases/v0.2.0.md): version and review scope
+- [Release notes v0.2.0](releases/v0.2.0.md): version and review scope
+
+## Ecosystem Explorer (review-only UI)
+- [Explorer guide](explorer/README.md): isolated static build, scope, publication limitations
+- [Snapshot builder](scripts/build_explorer.py): allowlisted, versioned metadata projection
+- [Release notes v0.3.0](releases/v0.3.0.md): changes, verification, compatibility and rollback
+- [Verification report](releases/v0.3.0-verification.md): executed checks and unverified areas
