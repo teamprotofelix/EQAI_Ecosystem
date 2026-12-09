@@ -10,7 +10,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ('index.html', 'styles.css', 'app.mjs', 'model.mjs', 'intelligence.mjs', 'preferences.mjs', 'preferences.css')
+ASSETS = ('index.html', 'styles.css', 'app.mjs', 'model.mjs', 'intelligence.mjs', 'preferences.mjs', 'preferences.css', 'reasoning.html', 'reasoning.mjs', 'reasoning-ui.mjs', 'reasoning.css')
 DOCS = (
     ('vision', '생태계 비전', 'Vision', 'VISION.md'),
     ('charter', '생태계 헌장', 'Charter', 'CHARTER.md'),

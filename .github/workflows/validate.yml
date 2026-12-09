@@ -58,6 +58,8 @@ jobs:
           node --check explorer/intelligence.mjs
           node --check explorer/preferences.mjs
           node --check mcp/server.mjs
+          node --check explorer/reasoning.mjs
+          node --check explorer/reasoning-ui.mjs
           node --test tests/*.test.mjs
       - name: Build isolated review snapshot
         run: python scripts/build_explorer.py --output "$RUNNER_TEMP/eqai-explorer"
@@ -93,6 +95,17 @@ jobs:
               python scripts/smoke_preferences.py --site "$site" --browser "$(command -v google-chrome)"
             else
               python scripts/smoke_preferences.py --site "$site"
+            fi
+          done
+      - name: Reasoning regression and proof fidelity (both snapshots)
+        run: |
+          node scripts/evaluate_reasoning.mjs graph/graph.json
+          for site in "$RUNNER_TEMP/eqai-explorer" "$RUNNER_TEMP/eqai-pages"; do
+            node scripts/evaluate_reasoning.mjs "$site/snapshot.json"
+            if command -v google-chrome >/dev/null 2>&1; then
+              python scripts/smoke_reasoning.py --site "$site" --browser "$(command -v google-chrome)"
+            else
+              python scripts/smoke_reasoning.py --site "$site"
             fi
           done
       - name: Upload validated Pages artifact
