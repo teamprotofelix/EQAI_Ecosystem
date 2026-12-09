@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0 — 2026-12-09 (proposed Structured Knowledge release)
+
+- Enrich concept vocabulary with bilingual labels, kinds, scope and local references; preserve all existing IDs.
+- Add typed semantic links and deterministic namespaced graph generation; separate candidates and proposed connections in offline queries.
+- Add synthetic Fact–Rule–Evidence validation with exact text-span and SHA-256 checks.
+- Extend schemas, cross-reference checks, graph freshness checks and regression tests; preserve founding charter and source registry.
+- No live integration, deployment, actual case data, license adoption or remote merge.
+
 ## 0.1.0 — 2026-12-09 (founding draft)
 
 - Establish bilingual README, vision, charter, principles, governance and 2030 roadmap.

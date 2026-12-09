@@ -3,7 +3,7 @@
   "type": "object",
   "properties": {
     "schema_version": {
-      "const": "1.0"
+      "const": "1.1"
     },
     "status": {
       "const": "proposed"
@@ -24,12 +24,47 @@
           "definition_ko": {
             "type": "string",
             "minLength": 1
+          },
+          "label_ko": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "workflow",
+              "method",
+              "artifact",
+              "state",
+              "governance",
+              "architecture"
+            ]
+          },
+          "aliases": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "scope_ko": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_./-]+\\.md$"
           }
         },
         "required": [
           "id",
           "label",
-          "definition_ko"
+          "definition_ko",
+          "label_ko",
+          "kind",
+          "aliases",
+          "scope_ko",
+          "reference"
         ],
         "additionalProperties": false
       }

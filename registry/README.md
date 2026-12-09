@@ -13,3 +13,7 @@
 `relationships.json`은 문서에 소개된 관계(source_described) 또는 설계 제안(proposed)만 기록한다. 실제 API 동작·연계 검증을 뜻하지 않는다. `agents.json`은 역할 모델이며 실행 가능한 도구 등록부가 아니다.
 
 갱신할 때 원문·커밋을 확인하고, 신규/변경 정보는 담당자 확인을 거쳐 PR로 관리한다. 스키마를 변경할 경우 호환성과 마이그레이션을 문서화하고 생성 카탈로그를 재생성한다. [검증 방법](../UPLOAD.md).
+
+## v0.2 knowledge graph
+
+서비스 ID, 기존 레지스트리 스키마 1.0, 서비스 URL·상태와 기존 관계 10개를 그대로 유지한다. 새 의미 관계는 [ontology/semantic-links.json](../ontology/semantic-links.json)에 기록하고 [graph/graph.json](../graph/graph.json)을 생성한다. 포털 소스 기준선이 동일하여 LOGOS-01은 후보 상태를 유지한다. 서비스와 개념 간 로컬 ID가 같은 경우에도 네임스페이스로 분리한다.

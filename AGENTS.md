@@ -11,3 +11,9 @@ Read [README.md](README.md), [CHARTER.md](CHARTER.md), [PRINCIPLES.md](PRINCIPLE
 - Run `python scripts/validate.py`, `python scripts/render_catalog.py --check`, and `python -m unittest discover -s tests -v`. Report actual results and untested areas. Do not report a CI run until verified on GitHub.
 
 For a change, report scope, source/commit, files, decisions, tests, risk, open issues, PR/preview links if applicable, and merge status. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Structured Knowledge (v0.2)
+
+- Read [ontology/README.md](ontology/README.md), [graph/README.md](graph/README.md) and [Fact–Rule–Evidence](standards/fact-rule-evidence.md) before graph edits. Use typed IDs (`service:`, `concept:`, `agent:`, `domain:`); do not merge identical local IDs across namespaces.
+- Keep proposed links separate from source-described links; do not infer permissions, service integration or official legal conclusions from graph traversal. Candidate nodes are excluded by default from queries.
+- Do not hand-edit `graph/graph.json`: regenerate via `python scripts/build_graph.py` and run `python scripts/build_graph.py --check` in addition to existing checks. Examples must be synthetic; no real case records. Follow schema migration notes in [v0.2.0 release](releases/v0.2.0.md).

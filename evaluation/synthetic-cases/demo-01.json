@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-demo-01",
+  "synthetic": true,
+  "documents": [
+    {
+      "id": "synthetic-doc-1",
+      "text": "가상 실험 기록: 파란 상자에 삼각형 표지가 있다.",
+      "sha256": "4a55e2d44515b5cdd2fa134fd23f782fbe65c27fbe9deec71c1f1dfd7a604637"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "synthetic-ev-1",
+      "document_id": "synthetic-doc-1",
+      "start": 17,
+      "end": 27,
+      "quote": "삼각형 표지가 있다"
+    }
+  ],
+  "facts": [
+    {
+      "id": "synthetic-fact-1",
+      "statement": "삼각형 표지 관찰",
+      "state": "observed",
+      "evidence_ids": [
+        "synthetic-ev-1"
+      ]
+    },
+    {
+      "id": "synthetic-fact-2",
+      "statement": "상자 내부 확인",
+      "state": "unknown",
+      "evidence_ids": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "synthetic-rule-1",
+      "version": "1.0",
+      "description": "표지 관찰 여부 확인용 가상 규칙",
+      "required_fact_ids": [
+        "synthetic-fact-1"
+      ]
+    },
+    {
+      "id": "synthetic-rule-2",
+      "version": "1.0",
+      "description": "내부 관찰 여부 확인용 가상 규칙",
+      "required_fact_ids": [
+        "synthetic-fact-2"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "synthetic-finding-1",
+      "rule_id": "synthetic-rule-1",
+      "rule_version": "1.0",
+      "fact_ids": [
+        "synthetic-fact-1"
+      ],
+      "evidence_ids": [
+        "synthetic-ev-1"
+      ],
+      "state": "supported",
+      "reason": null,
+      "review_status": "not_reviewed"
+    },
+    {
+      "id": "synthetic-finding-2",
+      "rule_id": "synthetic-rule-2",
+      "rule_version": "1.0",
+      "fact_ids": [
+        "synthetic-fact-2"
+      ],
+      "evidence_ids": [],
+      "state": "unknown",
+      "reason": "원문에 내부에 대한 관찰 기록 없음",
+      "review_status": "not_reviewed"
+    }
+  ]
+}

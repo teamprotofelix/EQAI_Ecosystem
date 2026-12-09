@@ -1,0 +1,1578 @@
+{
+  "schema_version": "1.0",
+  "ecosystem_version": "0.2.0",
+  "portal_commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+  "nodes": [
+    {
+      "id": "agent:bara",
+      "kind": "agent",
+      "label": "바라 / BARA",
+      "label_ko": "바라 / BARA",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/agents.json"
+    },
+    {
+      "id": "agent:marie",
+      "kind": "agent",
+      "label": "Marie",
+      "label_ko": "Marie",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/agents.json"
+    },
+    {
+      "id": "agent:quri",
+      "kind": "agent",
+      "label": "큐리 / Quri",
+      "label_ko": "큐리 / Quri",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/agents.json"
+    },
+    {
+      "id": "concept:agentic-ai",
+      "kind": "concept",
+      "label": "Agentic AI",
+      "label_ko": "에이전틱 AI",
+      "aliases": [
+        "Agentic orchestration"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:ambient-ai",
+      "kind": "concept",
+      "label": "Ambient AI",
+      "label_ko": "업무 내재형 AI",
+      "aliases": [
+        "Zero-Prompt AI"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:claim-decomposition",
+      "kind": "concept",
+      "label": "Claim Decomposition",
+      "label_ko": "청구항 분해",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:contextual-reasoning",
+      "kind": "concept",
+      "label": "Contextual Reasoning",
+      "label_ko": "문맥 추론",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:data-minimization",
+      "kind": "concept",
+      "label": "Data Minimization",
+      "label_ko": "데이터 최소화",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:evaluation",
+      "kind": "concept",
+      "label": "Evaluation",
+      "label_ko": "성능 평가",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:evidence",
+      "kind": "concept",
+      "label": "Evidence",
+      "label_ko": "근거",
+      "aliases": [
+        "원문 근거"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:fact",
+      "kind": "concept",
+      "label": "Fact",
+      "label_ko": "사실",
+      "aliases": [
+        "관찰 사실"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:federation",
+      "kind": "concept",
+      "label": "Federated Architecture",
+      "label_ko": "연합형 아키텍처",
+      "aliases": [
+        "Federated architecture"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:feedback-loop",
+      "kind": "concept",
+      "label": "Feedback Loop",
+      "label_ko": "피드백 순환",
+      "aliases": [
+        "Continuous improvement"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:finding",
+      "kind": "concept",
+      "label": "Finding",
+      "label_ko": "판단 후보",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:hitl",
+      "kind": "concept",
+      "label": "Human-in-the-loop",
+      "label_ko": "인간 검토",
+      "aliases": [
+        "HITL",
+        "Human oversight"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:hybrid-retrieval",
+      "kind": "concept",
+      "label": "Hybrid Retrieval",
+      "label_ko": "혼합 검색",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:knowledge-artifact",
+      "kind": "concept",
+      "label": "Knowledge Artifact",
+      "label_ko": "지식 산출물",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:neuro-symbolic-ai",
+      "kind": "concept",
+      "label": "Neuro-symbolic AI",
+      "label_ko": "신경기호 AI",
+      "aliases": [
+        "Neuro-symbolic reasoning"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:prior-art-search",
+      "kind": "concept",
+      "label": "Prior Art Search",
+      "label_ko": "선행기술 검색",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:provenance",
+      "kind": "concept",
+      "label": "Provenance",
+      "label_ko": "출처 이력",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:quality-assessment",
+      "kind": "concept",
+      "label": "Quality Assessment",
+      "label_ko": "심사품질 진단",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:review",
+      "kind": "concept",
+      "label": "Review",
+      "label_ko": "검수 기록",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:rule",
+      "kind": "concept",
+      "label": "Rule",
+      "label_ko": "규칙",
+      "aliases": [
+        "진단규칙"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:service-lifecycle",
+      "kind": "concept",
+      "label": "Service Lifecycle",
+      "label_ko": "서비스 수명주기",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:service-registry",
+      "kind": "concept",
+      "label": "Service Registry",
+      "label_ko": "서비스 레지스트리",
+      "aliases": [
+        "서비스 목록"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:source-document",
+      "kind": "concept",
+      "label": "Source Document",
+      "label_ko": "원문 문서",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:symbolic-reasoning",
+      "kind": "concept",
+      "label": "Symbolic Reasoning",
+      "label_ko": "기호 추론",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:synthetic-case",
+      "kind": "concept",
+      "label": "Synthetic Case",
+      "label_ko": "가상 사례",
+      "aliases": [],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "concept:unknown",
+      "kind": "concept",
+      "label": "UNKNOWN",
+      "label_ko": "판단 유보",
+      "aliases": [
+        "불확실",
+        "UNKNOWN"
+      ],
+      "candidate": false,
+      "source": "ontology/concepts.json"
+    },
+    {
+      "id": "domain:intelligence",
+      "kind": "domain",
+      "label": "Intelligence",
+      "label_ko": "지능",
+      "aliases": [],
+      "candidate": false,
+      "source": "README.md"
+    },
+    {
+      "id": "domain:knowledge",
+      "kind": "domain",
+      "label": "Knowledge",
+      "label_ko": "지식",
+      "aliases": [],
+      "candidate": false,
+      "source": "README.md"
+    },
+    {
+      "id": "domain:learning",
+      "kind": "domain",
+      "label": "Learning",
+      "label_ko": "교육",
+      "aliases": [],
+      "candidate": false,
+      "source": "README.md"
+    },
+    {
+      "id": "domain:network",
+      "kind": "domain",
+      "label": "Network",
+      "label_ko": "협력",
+      "aliases": [],
+      "candidate": false,
+      "source": "README.md"
+    },
+    {
+      "id": "domain:research",
+      "kind": "domain",
+      "label": "Research",
+      "label_ko": "연구",
+      "aliases": [],
+      "candidate": false,
+      "source": "README.md"
+    },
+    {
+      "id": "domain:work",
+      "kind": "domain",
+      "label": "Work",
+      "label_ko": "실무",
+      "aliases": [],
+      "candidate": false,
+      "source": "README.md"
+    },
+    {
+      "id": "service:ai-invention-office",
+      "kind": "service",
+      "label": "AI Invention Office (AIO)",
+      "label_ko": "AI 발명 특허청 (AIO)",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:ai-quality-survey",
+      "kind": "service",
+      "label": "AI Quality Assessment System Survey",
+      "label_ko": "AI 품질진단 시스템 설문조사",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:ai-spacetime-lab",
+      "kind": "service",
+      "label": "AI Spacetime Lab",
+      "label_ko": "AI Spacetime Lab",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:ambient-ai",
+      "kind": "service",
+      "label": "Ambient AI Diagnosis System",
+      "label_ko": "Ambient AI 진단시스템",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:arcade",
+      "kind": "service",
+      "label": "EQ Arcade",
+      "label_ko": "EQ오락실",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:cafe-bara",
+      "kind": "service",
+      "label": "Cafe-BARA",
+      "label_ko": "Cafe-BARA",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:caipex",
+      "kind": "service",
+      "label": "CAIPEX",
+      "label_ko": "CAIPEX",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:cases",
+      "kind": "service",
+      "label": "Case Management",
+      "label_ko": "심사사례 관리 시스템",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:claims",
+      "kind": "service",
+      "label": "Claims Review System",
+      "label_ko": "특허청구범위 리뷰 시스템",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:claimscheck",
+      "kind": "service",
+      "label": "ClaimsCheck",
+      "label_ko": "청구항 분해기",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:contest",
+      "kind": "service",
+      "label": "Idea Lab",
+      "label_ko": "아이디어 실험실",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:continuity-dummy",
+      "kind": "service",
+      "label": "MOIP Continuity Dummy",
+      "label_ko": "지식재산처 Continuity Dummy",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:diagnosis-criteria-archive",
+      "kind": "service",
+      "label": "Assessment Criteria Archive",
+      "label_ko": "진단기준 아카이브",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:diagnosis-sheet",
+      "kind": "service",
+      "label": "Assessment Sheet",
+      "label_ko": "진단시트",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:examination-quality-future",
+      "kind": "service",
+      "label": "Future of Examination Quality",
+      "label_ko": "심사품질의 미래 연구전시",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:logos-01",
+      "kind": "service",
+      "label": "LOGOS-01 Symbolic AI",
+      "label_ko": "LOGOS-01 Symbolic AI",
+      "aliases": [],
+      "candidate": true,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:marie-control",
+      "kind": "service",
+      "label": "Marie AI Control Center",
+      "label_ko": "Marie AI Control Center",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:markush-research",
+      "kind": "service",
+      "label": "Markush Claim Examination Research",
+      "label_ko": "Markush 청구항 심사 연구",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:noema-portal",
+      "kind": "service",
+      "label": "NOEMA Portal",
+      "label_ko": "NOEMA 포털",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:notice",
+      "kind": "service",
+      "label": "Daily Examination Quality",
+      "label_ko": "오늘의 심사품질",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:openmodel",
+      "kind": "service",
+      "label": "Open Weights LLM",
+      "label_ko": "Open Weights LLM Model",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:peq-rule-engine",
+      "kind": "service",
+      "label": "PEQ Rule Engine",
+      "label_ko": "PEQ Rule Engine",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:prompt-manager",
+      "kind": "service",
+      "label": "Patent Exam Prompt Manager",
+      "label_ko": "특실심사-PromptManager",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:quality",
+      "kind": "service",
+      "label": "Diagnosis Support AI",
+      "label_ko": "진단관 지원 AI",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:quri-checklist",
+      "kind": "service",
+      "label": "Quri’s Examination Checklist",
+      "label_ko": "큐리의 심사 체크리스트",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:quri-reviewer",
+      "kind": "service",
+      "label": "Quri AI Review Lead",
+      "label_ko": "AI 심사팀장 큐리",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:search-agent",
+      "kind": "service",
+      "label": "Patent Search Agent",
+      "label_ko": "특실 검색 에이전트",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:skill-archive",
+      "kind": "service",
+      "label": "Examination Quality Skill Archive",
+      "label_ko": "심사품질 진단 Skill 아카이브",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:teamprotofelix",
+      "kind": "service",
+      "label": "TeamProtoFelix",
+      "label_ko": "TeamProtoFelix",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    },
+    {
+      "id": "service:trademarkbot",
+      "kind": "service",
+      "label": "Trademark & Design Compare",
+      "label_ko": "상표·디자인 비교봇",
+      "aliases": [],
+      "candidate": false,
+      "source": "registry/services.json"
+    }
+  ],
+  "edges": [
+    {
+      "source": "agent:bara",
+      "target": "service:cafe-bara",
+      "predicate": "associated_with",
+      "verification": "classification",
+      "description": "개념적 에이전트 역할 연결",
+      "reference": "registry/agents.json"
+    },
+    {
+      "source": "agent:marie",
+      "target": "service:marie-control",
+      "predicate": "associated_with",
+      "verification": "classification",
+      "description": "개념적 에이전트 역할 연결",
+      "reference": "registry/agents.json"
+    },
+    {
+      "source": "agent:quri",
+      "target": "service:quri-checklist",
+      "predicate": "associated_with",
+      "verification": "classification",
+      "description": "개념적 에이전트 역할 연결",
+      "reference": "registry/agents.json"
+    },
+    {
+      "source": "agent:quri",
+      "target": "service:quri-reviewer",
+      "predicate": "associated_with",
+      "verification": "classification",
+      "description": "개념적 에이전트 역할 연결",
+      "reference": "registry/agents.json"
+    },
+    {
+      "source": "concept:ambient-ai",
+      "target": "concept:agentic-ai",
+      "predicate": "may_use",
+      "verification": "proposed",
+      "description": "승인된 에이전트 실행 기술 활용 가능",
+      "reference": null
+    },
+    {
+      "source": "concept:evidence",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:evidence",
+      "target": "concept:source-document",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "원문 위치 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:fact",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:federation",
+      "target": "concept:data-minimization",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "최소 정보 공유",
+      "reference": null
+    },
+    {
+      "source": "concept:feedback-loop",
+      "target": "concept:evaluation",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "검증을 거친 개선",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:evidence",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "근거 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:fact",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "사실 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:rule",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "규칙 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:unknown",
+      "predicate": "may_use",
+      "verification": "proposed",
+      "description": "근거 부족 시 판단 유보",
+      "reference": null
+    },
+    {
+      "source": "concept:neuro-symbolic-ai",
+      "target": "concept:contextual-reasoning",
+      "predicate": "combines",
+      "verification": "proposed",
+      "description": "문맥 추론 결합",
+      "reference": null
+    },
+    {
+      "source": "concept:neuro-symbolic-ai",
+      "target": "concept:symbolic-reasoning",
+      "predicate": "combines",
+      "verification": "proposed",
+      "description": "기호 추론 결합",
+      "reference": null
+    },
+    {
+      "source": "concept:quality-assessment",
+      "target": "concept:hitl",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "인간 검토 원칙",
+      "reference": null
+    },
+    {
+      "source": "concept:review",
+      "target": "concept:finding",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "검수 대상 판단 후보",
+      "reference": null
+    },
+    {
+      "source": "concept:review",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:rule",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:service-registry",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:service-registry",
+      "target": "concept:provenance",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "출처 이력 관리",
+      "reference": null
+    },
+    {
+      "source": "concept:service-registry",
+      "target": "concept:service-lifecycle",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "표시 상태 및 수명주기",
+      "reference": null
+    },
+    {
+      "source": "concept:source-document",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:synthetic-case",
+      "target": "concept:evaluation",
+      "predicate": "supports",
+      "verification": "proposed",
+      "description": "가상 검증 사례",
+      "reference": null
+    },
+    {
+      "source": "concept:synthetic-case",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "service:ai-invention-office",
+      "target": "domain:network",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-invention-office",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-quality-survey",
+      "target": "concept:feedback-loop",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:ai-quality-survey",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-quality-survey",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-quality-survey",
+      "target": "service:marie-control",
+      "predicate": "informs",
+      "verification": "proposed",
+      "description": "승인된 피드백 기반 개선 후보",
+      "reference": null
+    },
+    {
+      "source": "service:ai-spacetime-lab",
+      "target": "concept:evaluation",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:ai-spacetime-lab",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ai-spacetime-lab",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "concept:ambient-ai",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "업무 내재형 선행진단 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "concept:hitl",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "진단관 검수 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:arcade",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:cafe-bara",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:cafe-bara",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:caipex",
+      "target": "domain:network",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:caipex",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:caipex",
+      "target": "service:teamprotofelix",
+      "predicate": "collaborates_with",
+      "verification": "source_described",
+      "description": "포털 파트너 소개 문구; 계약 관계 미검증",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:cases",
+      "target": "concept:feedback-loop",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:cases",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:cases",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:cases",
+      "target": "service:quri-checklist",
+      "predicate": "provides",
+      "verification": "proposed",
+      "description": "반복 오류 분류 공유 후보",
+      "reference": null
+    },
+    {
+      "source": "service:cases",
+      "target": "service:quri-reviewer",
+      "predicate": "provides",
+      "verification": "proposed",
+      "description": "승인된 정제 사례 활용 후보; 실제 전달 경로 미확인",
+      "reference": null
+    },
+    {
+      "source": "service:claims",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claims",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claimscheck",
+      "target": "concept:claim-decomposition",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "청구항 구성요소 및 종속관계 분해 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:claimscheck",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claimscheck",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:claimscheck",
+      "target": "service:search-agent",
+      "predicate": "provides",
+      "verification": "proposed",
+      "description": "청구항 구조 전달 후보",
+      "reference": null
+    },
+    {
+      "source": "service:contest",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:contest",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:continuity-dummy",
+      "target": "concept:federation",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:continuity-dummy",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:continuity-dummy",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:diagnosis-criteria-archive",
+      "target": "concept:rule",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:diagnosis-criteria-archive",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:diagnosis-criteria-archive",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:diagnosis-criteria-archive",
+      "target": "service:peq-rule-engine",
+      "predicate": "provides",
+      "verification": "proposed",
+      "description": "승인된 규칙 원본과 버전 연계 후보",
+      "reference": null
+    },
+    {
+      "source": "service:diagnosis-sheet",
+      "target": "concept:review",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:diagnosis-sheet",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "concept:hitl",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "사람의 검토 시연 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "concept:unknown",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "UNKNOWN 상태 시연 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:logos-01",
+      "target": "concept:symbolic-reasoning",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:logos-01",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "proposed",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:logos-01",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "proposed",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:logos-01",
+      "target": "service:peq-rule-engine",
+      "predicate": "extends",
+      "verification": "proposed",
+      "description": "기호 추론 연구 상호 참조 후보",
+      "reference": null
+    },
+    {
+      "source": "service:marie-control",
+      "target": "concept:agentic-ai",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:marie-control",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:marie-control",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:marie-control",
+      "target": "service:diagnosis-sheet",
+      "predicate": "provides",
+      "verification": "proposed",
+      "description": "검수 결과 기록 계약 후보",
+      "reference": null
+    },
+    {
+      "source": "service:marie-control",
+      "target": "service:peq-rule-engine",
+      "predicate": "uses",
+      "verification": "source_described",
+      "description": "포털 설명에 PEQ Rule Engine 연계 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:markush-research",
+      "target": "concept:claim-decomposition",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:markush-research",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:markush-research",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:noema-portal",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:noema-portal",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:notice",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:notice",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:openmodel",
+      "target": "concept:evaluation",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:openmodel",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:openmodel",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "concept:evidence",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "포털에 Evidence 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "concept:fact",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "포털에 Fact 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "concept:rule",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "포털에 Rule 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:prompt-manager",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:prompt-manager",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quality",
+      "target": "concept:quality-assessment",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "심사품질 진단 지원 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:quality",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quality",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-checklist",
+      "target": "concept:quality-assessment",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:quri-checklist",
+      "target": "domain:learning",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-checklist",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-reviewer",
+      "target": "concept:quality-assessment",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:quri-reviewer",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:quri-reviewer",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:search-agent",
+      "target": "concept:hybrid-retrieval",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:search-agent",
+      "target": "concept:prior-art-search",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "선행기술 검색 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:search-agent",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:search-agent",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:skill-archive",
+      "target": "concept:neuro-symbolic-ai",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:skill-archive",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:skill-archive",
+      "target": "domain:knowledge",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:skill-archive",
+      "target": "service:peq-rule-engine",
+      "predicate": "extends",
+      "verification": "proposed",
+      "description": "규칙·LLM 지식의 구조적 공유 후보",
+      "reference": null
+    },
+    {
+      "source": "service:teamprotofelix",
+      "target": "domain:intelligence",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:teamprotofelix",
+      "target": "domain:network",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:trademarkbot",
+      "target": "domain:research",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    },
+    {
+      "source": "service:trademarkbot",
+      "target": "domain:work",
+      "predicate": "belongs_to",
+      "verification": "classification",
+      "description": "생태계 역할 분류",
+      "reference": "registry/services.json"
+    }
+  ]
+}

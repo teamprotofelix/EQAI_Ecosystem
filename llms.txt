@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Founding draft v0.1.0. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.2.0 Structured Knowledge release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -21,3 +21,11 @@
 ## Optional
 - [Evaluation](evaluation/README.md): proposed evaluation methods
 - [Catalog](services/CATALOG.md): generated human-readable service list
+
+## Knowledge graph (offline metadata)
+- [Ontology guide](ontology/README.md): namespaces, semantic relation meanings, classification limits
+- [Semantic links](ontology/semantic-links.json): explicit proposed and source-described links
+- [Graph guide](graph/README.md): reproducible graph and query examples
+- [Graph JSON](graph/graph.json): generated, no execution authorization
+- [Synthetic evidence contract](standards/fact-rule-evidence.md): traceable synthetic examples only
+- [Release notes](releases/v0.2.0.md): version and review scope
