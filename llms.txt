@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.6.0 Knowledge Reasoning release. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.7.0 Collaborative Intelligence release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -58,3 +58,10 @@
 - [Local graph CLI](scripts/reason_graph.mjs): reproducible JSON proof output from a pinned graph.
 - [Regression queries](evaluation/reasoning-queries.json): curated graph metadata evaluation.
 - [v0.6.0 release](releases/v0.6.0.md): scope, verification and rollback.
+
+## Collaborative Intelligence
+- [Exchange contract](standards/reasoning-exchange.md): unsigned packet, exact deterministic replay and scope comparison.
+- [Exchange JSON Schema](standards/reasoning-exchange.schema.json): structural validation only; replay required.
+- [Collaboration UI](explorer/COLLABORATION.md): local file exchange and self-reported review download.
+- [MCP tools](mcp/README.md): ten local read-only tools, no approval or service execution.
+- [v0.7.0 release](releases/v0.7.0.md): scope and verification.

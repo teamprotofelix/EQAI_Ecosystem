@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.6.0 — Knowledge Reasoning | 2026-12-09 | PR proposal**
+**v0.7.0 — Collaborative Intelligence | 2026-12-09 | PR proposal**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -45,6 +45,12 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [AGENTS.md](AGENTS.md) | AI 개발 에이전트 지침 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
+
+## v0.7.0 Collaborative Intelligence
+
+Explorer의 지식 협력 화면에서 버전·규칙·스냅샷 해시로 고정된 JSON 교환 패킷을 생성·가져오기·재검증·비교한다. 동일 질의의 결론과 원본 전제를 다시 계산하고, 변조 또는 재현 불일치와 비교 조건 불일치를 구분한다. UNKNOWN은 부정이 아니며 발신자 이름은 미인증 표시이다. 검증된 패킷에 대해 사용자가 로컬 검토 의견을 다운로드할 수 있지만, 인증된 승인이나 실행 권한을 부여하지 않는다. MCP의 기존 6개 조회 도구에 4개 읽기 전용 추론/교환 도구를 추가했다. 실제 에이전트 통신, 원격 호스팅, 공유 저장 및 자동 판단은 포함하지 않는다.
+
+[협력 화면](explorer/COLLABORATION.md) · [교환 계약](standards/reasoning-exchange.md) · [MCP 안내](mcp/README.md) · [v0.7.0 PR 안내](releases/v0.7.0.md)
 
 ## v0.6.0 Knowledge Reasoning
 
@@ -117,6 +123,8 @@ python scripts/build_explorer.py
 python scripts/build_explorer.py --public --output .build/public
 node scripts/smoke_mcp.mjs .build/public
 node scripts/evaluate_reasoning.mjs .build/public/snapshot.json
+node scripts/evaluate_collaboration.mjs .build/public
+python scripts/validate_exchange_schema.py .build/public
 ```
 
 To refresh the generated catalog after a registry change, run `python scripts/render_catalog.py`. After a version or graph source change, run `python scripts/build_graph.py`. CI repeats these checks, builds review and public snapshots in separate temporary directories, and smoke-tests both without contacting service endpoints. Update the candidate publication policy using `python scripts/build_explorer.py --refresh-public-policy` only after reviewing changed public inputs; commit it in the same PR. CI never refreshes the policy itself. See [UPLOAD.md](UPLOAD.md) for upload details.

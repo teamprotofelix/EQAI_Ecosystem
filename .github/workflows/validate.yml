@@ -60,6 +60,8 @@ jobs:
           node --check mcp/server.mjs
           node --check explorer/reasoning.mjs
           node --check explorer/reasoning-ui.mjs
+          node --check explorer/collaboration.mjs
+          node --check explorer/collaboration-ui.mjs
           node --test tests/*.test.mjs
       - name: Build isolated review snapshot
         run: python scripts/build_explorer.py --output "$RUNNER_TEMP/eqai-explorer"
@@ -106,6 +108,17 @@ jobs:
               python scripts/smoke_reasoning.py --site "$site" --browser "$(command -v google-chrome)"
             else
               python scripts/smoke_reasoning.py --site "$site"
+            fi
+          done
+      - name: Collaboration exchange, replay and browser checks (both snapshots)
+        run: |
+          for site in "$RUNNER_TEMP/eqai-explorer" "$RUNNER_TEMP/eqai-pages"; do
+            node scripts/evaluate_collaboration.mjs "$site"
+            python scripts/validate_exchange_schema.py "$site"
+            if command -v google-chrome >/dev/null 2>&1; then
+              python scripts/smoke_collaboration.py --site "$site" --browser "$(command -v google-chrome)"
+            else
+              python scripts/smoke_collaboration.py --site "$site"
             fi
           done
       - name: Upload validated Pages artifact

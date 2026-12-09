@@ -1,4 +1,4 @@
-# EQAI Connected Intelligence — local MCP v0.5.0
+# EQAI Connected Intelligence — local MCP v0.7.0
 
 A dependency-free Node.js 22+ **local, read-only stdio** MCP prototype. Implements the handshake-era `2025-11-25` lifecycle, JSON-RPC 2.0 single-line stdio, `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call`. It is not an HTTP or remote MCP endpoint, does not implement the 2026-07-28 stateless protocol, and is not yet certified with third-party clients. See [MCP 2025-11-25 specification](https://modelcontextprotocol.io/specification/2025-11-25).
 
@@ -40,8 +40,14 @@ The paths above are examples; replace with the actual checkout. No API key is re
 | `get_relationships` | Namespaced `id`, optional `include_proposed`; direct links with direction, verification and reference |
 | `search_knowledge` | `query`, `kind`, `include_proposed`, `limit`; exact v0.4 lexical engine and source citations |
 | `get_document` | Allowlisted document `id`, `start_line` (1-based), `line_count` (max 100); exact line text and document digest |
+| `reason_knowledge` | `rule`, `subject`, `object`, optional `include_proposed`; fixed metadata rule and exact proof/UNKNOWN |
+| `create_exchange` | Same rule query, optional `producer` (registered agent ID or `unattributed`); unsigned bound packet |
+| `verify_exchange` | `packet_json` (UTF-8 JSON string, max 16 KiB); exact replay against the server's public snapshot |
+| `compare_exchanges` | `left_json`, `right_json` (each max 16 KiB); agreement/discrepancy/incomparable/unverified |
 
 Every successful result includes the pinned ecosystem version, snapshot SHA-256, portal commit and scope. `structuredContent` and JSON text carry the same response. Invalid arguments, unknown tools, tasks and unsupported methods are rejected; no write/execute/fetch tool is registered. No arbitrary file path can be read via a tool. Request line size is capped at 64 KiB; snapshot size is capped at 4 MiB. Candidate nodes and proposed relations are omitted by default, but public source documents can mention them. This is not access control.
+
+For a first exchange, call `create_exchange` with `{"rule":"technology_concept","subject":"service:marie-control","object":"concept:evidence","producer":"agent:marie"}`. Pass the returned `structuredContent.result` object serialized as a compact JSON string to `verify_exchange.packet_json` in another local client pinned to the **same public snapshot bytes**. `compare_exchanges` uses two such strings. The response wrapper's `include_proposed` is null for verification/comparison because the scope belongs to the imported packets; verification's trusted replay includes the query scope. The original six tool contracts are unchanged. A packet is not authenticated, and agreement is not independent consensus. See [exchange contract](../standards/reasoning-exchange.md). No MCP tool records human approval or grants execution permission. Human review is a local UI download only. The 64 KiB transport limit includes escaping and framing in addition to packet limits.
 
 ## Trust and limits
 

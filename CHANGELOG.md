@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 — 2026-12-09 (proposed Collaborative Intelligence)
+
+- Add unsigned version-pinned reasoning exchange packets and an explicit portable JSON Schema.
+- Replay complete original proofs against the independently loaded snapshot; distinguish mismatch, incompatible binding and invalid input. Compare only the exact same query and scope.
+- Add a local Collaboration page, file import, verified packet export and self-reported human review records. No agent authentication, consensus, execution authority, persistent store or network dispatch.
+- Extend local MCP from six to ten read-only tools, preserving existing contracts; add cross-process tests.
+- Add 35 unit tests, exchange regression/schema validation and browser checks for both snapshots. Preserve graph and existing main-only Pages guard.
+
 ## 0.6.0 — 2026-12-09 (proposed Knowledge Reasoning)
 
 - Add four bounded, versioned graph-metadata inference rules and typed premise validation. Preserve exact premise edges, proposal labels, unknown/invalid distinction, deterministic witnesses and review/authority boundaries.

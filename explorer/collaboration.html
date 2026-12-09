@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>EQAI · Collaborative Intelligence</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="preferences.css"><link rel="stylesheet" href="reasoning.css"><link rel="stylesheet" href="collaboration.css"><script type="module" src="preferences.mjs"></script><script type="module" src="collaboration-ui.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="EQAI Ecosystem Explorer 홈"><span class="logo" aria-hidden="true">EQ<span>AI</span></span><span class="brand-text">ECOSYSTEM<span>EXPLORER</span></span></a><div class="top-actions"><div class="preferences" aria-label="화면 설정"><div class="segmented" role="group" aria-label="테마"><button type="button" data-theme-choice="light" aria-pressed="false" title="라이트 모드">☀ <span>Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="다크 모드">☾ <span>Dark</span></button><button type="button" data-theme-choice="system" aria-pressed="true" title="시스템 모드">◐ <span>System</span></button></div><div class="segmented language" role="group" aria-label="언어"><button type="button" lang="ko" data-lang-choice="ko" aria-pressed="true" title="한국어">KO</button><button type="button" lang="en" data-lang-choice="en" aria-pressed="false" title="English">EN</button><button type="button" lang="ja" data-lang-choice="ja" aria-pressed="false" title="日本語">日本語</button></div></div><span class="version" id="version">v—</span><a class="portal-link" href="https://eqai.moip.ai.kr/" target="_blank" rel="noopener noreferrer">서비스 허브 ↗</a></div></div></header>
+<main id="main" class="shell" data-i18n-raw>
+<a href="./" class="reasoning-back" data-msg="back">← 지식 지도</a>
+<section class="hero"><div class="eyebrow"><span class="dot"></span> COLLABORATIVE INTELLIGENCE / 01</div><h1 data-msg="title">지식 협력 및 증명 재검증</h1><p data-msg="intro">교환 패킷을 불러와 동일한 지식 스냅샷으로 재검증하고 비교합니다.</p></section>
+<div id="collab-status" class="notice" role="status" data-msg="loading">스냅샷 검증 중…</div>
+<section id="collab-workspace" hidden>
+<p class="hint" data-msg="boundary">로컬 파일만 사용합니다. 발신자·검토자는 인증되지 않으며, 실제 에이전트 간 통신이나 실행 권한을 제공하지 않습니다. 실제 사건·개인정보를 넣지 마세요.</p>
+<div class="collab-actions"><a href="reasoning.html" data-msg="create">지식 추론에서 패킷 만들기 →</a><button type="button" id="collab-demo" data-msg="demo">동일 질의 예제 두 개 불러오기</button></div>
+<div class="collab-grid">
+<section class="panel collab-slot"><h2 data-msg="left">교환 패킷 A</h2><label for="packet-a" data-msg="file">JSON 파일 선택 (최대 16 KiB)</label><input type="file" accept=".json,application/json" id="packet-a"><button type="button" id="clear-a" data-msg="clear">지우기</button><div id="check-a" class="collab-check" role="status"></div><details><summary data-msg="proof">재현된 원본 증명</summary><pre id="proof-a"></pre></details><button type="button" id="download-a" disabled data-msg="download">검증된 패킷 다운로드</button></section>
+<section class="panel collab-slot"><h2 data-msg="right">교환 패킷 B</h2><label for="packet-b" data-msg="file">JSON 파일 선택 (최대 16 KiB)</label><input type="file" accept=".json,application/json" id="packet-b"><button type="button" id="clear-b" data-msg="clear">지우기</button><div id="check-b" class="collab-check" role="status"></div><details><summary data-msg="proof">재현된 원본 증명</summary><pre id="proof-b"></pre></details><button type="button" id="download-b" disabled data-msg="download">검증된 패킷 다운로드</button></section>
+</div>
+<section class="panel collab-comparison"><h2 data-msg="comparison">교차 검증 결과</h2><div id="comparison" role="status"></div><p class="hint" data-msg="notnegation">UNKNOWN은 부정이 아닙니다. 동일 스냅샷·규칙·질의·범위에서만 비교합니다. 동일한 결과는 독립적인 에이전트의 합의를 입증하지 않습니다.</p></section>
+<section class="panel collab-review"><h2 data-msg="review">인간 검토 기록 (로컬)</h2><p class="hint" data-msg="reviewnote">재검증된 패킷만 검토 기록에 포함할 수 있습니다. 이 기록은 본인이 표시한 의견이며, 인증된 승인이나 실행 허가는 아닙니다.</p><label for="review-slot" data-msg="reviewpacket">검토할 패킷</label><select id="review-slot"><option value="a">A</option><option value="b">B</option></select><label for="decision" data-msg="decision">검토 의견</label><select id="decision"><option value="" data-msg="choose">선택하세요</option><option value="accept_metadata" data-msg="accept">재현 결과 수용</option><option value="request_revision" data-msg="revise">재검토 요청</option><option value="reject_metadata" data-msg="reject">재현 결과 거부</option></select><button type="button" id="review-export" disabled class="primary" data-msg="reviewexport">검토 기록 JSON 다운로드</button></section>
+</section></main><footer class="footer"><span>EQAI ECOSYSTEM · KNOWLEDGE / INTELLIGENCE / HUMAN JUDGMENT</span><span>Collaborative Intelligence · Read-only</span></footer></body></html>

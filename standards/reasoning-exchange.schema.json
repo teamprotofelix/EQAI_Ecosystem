@@ -1,0 +1,466 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EQAI exchange and local review record 1.0",
+  "description": "Structure only. A packet is valid for use only after exact deterministic replay against an independently verified snapshot. A local review record is not authenticated approval.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/packet"
+    },
+    {
+      "$ref": "#/$defs/review"
+    }
+  ],
+  "$defs": {
+    "query": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "subject",
+        "object",
+        "include_proposed"
+      ],
+      "properties": {
+        "rule": {
+          "enum": [
+            "shared_domain",
+            "technology_concept",
+            "concept_ancestor",
+            "agent_domain"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "object": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "include_proposed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ecosystem_version",
+        "graph_sha256",
+        "snapshot_sha256",
+        "portal_commit",
+        "publication",
+        "rule_version"
+      ],
+      "properties": {
+        "ecosystem_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "graph_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "portal_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "publication": {
+          "enum": [
+            "public",
+            "review_required"
+          ]
+        },
+        "rule_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "target",
+        "predicate",
+        "verification",
+        "description",
+        "reference"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "target": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "predicate": {
+          "type": "string"
+        },
+        "verification": {
+          "enum": [
+            "classification",
+            "source_described",
+            "proposed"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "premises"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "registered_metadata",
+            "proposed"
+          ]
+        },
+        "premises": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        }
+      }
+    },
+    "conclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "subject",
+        "predicate",
+        "object",
+        "verification"
+      ],
+      "properties": {
+        "subject": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "predicate": {
+          "enum": [
+            "shares_registered_domain",
+            "indirect_metadata_association",
+            "registered_ancestor",
+            "indirect_role_domain"
+          ]
+        },
+        "object": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+        },
+        "verification": {
+          "enum": [
+            "registered_metadata",
+            "proposed"
+          ]
+        }
+      }
+    },
+    "supported": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rule_version",
+        "ecosystem_version",
+        "graph_sha256",
+        "portal_commit",
+        "rule",
+        "query",
+        "review_status",
+        "execution_authorized",
+        "status",
+        "reason",
+        "conclusion",
+        "proofs",
+        "proofs_truncated"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "rule_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "ecosystem_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "graph_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "portal_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "rule": {
+          "enum": [
+            "shared_domain",
+            "technology_concept",
+            "concept_ancestor",
+            "agent_domain"
+          ]
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subject",
+            "object",
+            "include_proposed"
+          ],
+          "properties": {
+            "subject": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "object": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "include_proposed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "review_status": {
+          "const": "not_reviewed"
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "status": {
+          "const": "supported"
+        },
+        "reason": {
+          "const": null
+        },
+        "conclusion": {
+          "$ref": "#/$defs/conclusion"
+        },
+        "proofs": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/proof"
+          }
+        },
+        "proofs_truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "unknown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "rule_version",
+        "ecosystem_version",
+        "graph_sha256",
+        "portal_commit",
+        "rule",
+        "query",
+        "review_status",
+        "execution_authorized",
+        "status",
+        "reason",
+        "conclusion",
+        "proofs"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "rule_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "ecosystem_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "graph_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "portal_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "rule": {
+          "enum": [
+            "shared_domain",
+            "technology_concept",
+            "concept_ancestor",
+            "agent_domain"
+          ]
+        },
+        "query": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subject",
+            "object",
+            "include_proposed"
+          ],
+          "properties": {
+            "subject": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "object": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^(agent|service|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            },
+            "include_proposed": {
+              "type": "boolean"
+            }
+          }
+        },
+        "review_status": {
+          "const": "not_reviewed"
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "status": {
+          "const": "unknown"
+        },
+        "reason": {
+          "enum": [
+            "unregistered_node",
+            "outside_scope",
+            "no_rule_witness_within_scope"
+          ]
+        },
+        "conclusion": {
+          "const": null
+        },
+        "proofs": {
+          "type": "array",
+          "maxItems": 0
+        }
+      }
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "producer",
+        "binding",
+        "query",
+        "result"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "kind": {
+          "const": "eqai_reasoning_exchange"
+        },
+        "producer": {
+          "type": "string",
+          "maxLength": 160,
+          "pattern": "^(unattributed|agent:[a-z][a-z0-9]*(?:-[a-z0-9]+)*)$"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "query": {
+          "$ref": "#/$defs/query"
+        },
+        "result": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/supported"
+            },
+            {
+              "$ref": "#/$defs/unknown"
+            }
+          ]
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "decision",
+        "review_status",
+        "reviewer_authenticated",
+        "execution_authorized",
+        "packet"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "kind": {
+          "const": "eqai_local_review_record"
+        },
+        "decision": {
+          "enum": [
+            "accept_metadata",
+            "request_revision",
+            "reject_metadata"
+          ]
+        },
+        "review_status": {
+          "const": "local_self_reported"
+        },
+        "reviewer_authenticated": {
+          "const": false
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "packet": {
+          "$ref": "#/$defs/packet"
+        }
+      }
+    }
+  }
+}
