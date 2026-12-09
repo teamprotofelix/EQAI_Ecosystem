@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.3.0 — Ecosystem Explorer | 2026-12-09 | Proposed release, review pending**
+**v0.3.1 — Explorer Deployment | 2026-12-09 | Deployment PR proposal**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -46,6 +46,12 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
 
+## v0.3.1 Explorer Deployment
+
+목표 주소: [ecosystem.moip.ai.kr](https://ecosystem.moip.ai.kr/). GitHub Pages의 Source는 **GitHub Actions**로 설정한다. `main`에서 모든 검증을 통과한 공개용 정적 빌드만 배포한다. PR 및 기타 브랜치는 검증만 수행하며, 이번 변경안 자체는 실제 배포 성공을 의미하지 않는다.
+
+[배포 및 롤백 안내](releases/v0.3.1.md) · [공개 입력 해시 정책](explorer/publication.json)
+
 ## v0.3.0 Ecosystem Explorer
 
 읽기 전용 지식 지도, 6개 영역 탐색, 한·영 검색, 관계 상태 필터, 무방향 최단 경로, 문서 아카이브 및 범위별 JSON 내보내기를 제공한다. 기존 원본 서비스 목록과 온톨로지를 수정하지 않고, 버전 고정 그래프에서 별도 검토용 사이트를 생성한다. 후보·제안 관계는 기본 표시에서 제외된다. 이는 보안 접근 제어가 아니다.
@@ -55,7 +61,7 @@ python scripts/build_explorer.py
 python -m http.server 8080 --bind 127.0.0.1 --directory .build/explorer
 ```
 
-브라우저에서 `http://localhost:8080/`을 열면 된다. Python 3.10+ 및 현대 브라우저를 사용한다. 브라우저가 SHA-256 검증을 수행하려면 localhost 또는 HTTPS가 필요하다. 소스 디렉터리나 전체 레포를 웹에 게시하지 않는다. 공개 배포는 별도 승인 사항이다.
+브라우저에서 `http://localhost:8080/`을 열면 된다. Python 3.10+ 및 현대 브라우저를 사용한다. 브라우저가 SHA-256 검증을 수행하려면 localhost 또는 HTTPS가 필요하다. 소스 디렉터리나 전체 레포를 웹에 게시하지 않는다. 공개 배포는 v0.3.1의 관리자 승인 PR 및 Pages 설정을 통해 진행한다.
 
 [Explorer 개발·검토 가이드](explorer/README.md) · [v0.3.0 PR 안내](releases/v0.3.0.md)
 
@@ -71,7 +77,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory .build/explorer
 - EQAI portal source: [`e8cfa52`](https://github.com/teamprotofelix/eqai/commit/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d) (2026-12-07 UTC).
 - Inventory: 20 service cards, 6 research cards, 3 partner entries. One additional candidate (LOGOS-01) is tracked separately by `catalog_section: candidate`.
 - Snapshot inspected 2026-12-09 (KST). Live access, API contracts, permissions, and service availability are not independently tested.
-- This package contains public-source metadata and proposed standards, no actual case data or credentials. The destination repository was private at preparation time; publication requires maintainer review.
+- This package contains public-source metadata and proposed standards, no actual case data or credentials. The repository is public as of 2026-12-09; each public Explorer release still requires maintainer review.
 
 ## Validate locally
 
@@ -87,9 +93,10 @@ node --check explorer/app.mjs
 node --check explorer/model.mjs
 node --test tests/explorer.test.mjs
 python scripts/build_explorer.py
+python scripts/build_explorer.py --public --output .build/public
 ```
 
-To refresh the generated catalog after a registry change, run `python scripts/render_catalog.py`. After a version or graph source change, run `python scripts/build_graph.py`. CI repeats the checks, builds a separate temporary review snapshot and runs a browser smoke test without contacting service endpoints. See [UPLOAD.md](UPLOAD.md) for upload details.
+To refresh the generated catalog after a registry change, run `python scripts/render_catalog.py`. After a version or graph source change, run `python scripts/build_graph.py`. CI repeats these checks, builds review and public snapshots in separate temporary directories, and smoke-tests both without contacting service endpoints. Update the candidate publication policy using `python scripts/build_explorer.py --refresh-public-policy` only after reviewing changed public inputs; commit it in the same PR. CI never refreshes the policy itself. See [UPLOAD.md](UPLOAD.md) for upload details.
 
 ## Scope & rights
 

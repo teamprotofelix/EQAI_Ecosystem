@@ -3,7 +3,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from scripts.build_explorer import ROOT, ASSETS, DOCS, OUTPUTS, build, snapshot, sha
+from scripts.build_explorer import ROOT, ASSETS, DOCS, OUTPUTS, build, snapshot, sha, publication_policy, PUBLIC_POLICY, encoded, PUBLIC_INPUTS
 
 class ExplorerBuildTests(unittest.TestCase):
     def setUp(self):
@@ -60,6 +60,32 @@ class ExplorerBuildTests(unittest.TestCase):
         (self.root/'VISION.md').unlink();self.assertRaises(ValueError,snapshot,self.root)
     def test_duplicate_json_key(self):
         self.write('registry/services.json','{"services":[],"services":[]}');self.assertRaises(ValueError,snapshot,self.root)
+    def approve(self):
+        self.write(PUBLIC_POLICY,encoded(publication_policy(self.root)).decode())
+    def test_public_requires_policy(self):
+        with self.assertRaises((ValueError,OSError)): build(self.root,self.out,'public')
+        self.assertFalse(self.out.exists())
+    def test_public_build_exact_files_and_mode(self):
+        self.approve();d=build(self.root,self.out,'public');m=json.loads((self.out/'manifest.json').read_text())
+        self.assertEqual(d['publication'],'public');self.assertEqual(m['publication'],'public')
+        self.assertEqual(set(p.name for p in self.out.iterdir()),OUTPUTS)
+        self.assertEqual(m['snapshot_sha256'],sha((self.out/'snapshot.json').read_bytes()))
+        self.assertNotIn('private-not-exported',(self.out/'snapshot.json').read_text())
+    def test_public_rejects_document_change(self):
+        self.approve();self.write('VISION.md','changed');self.assertRaises(ValueError,build,self.root,self.out,'public')
+        self.assertFalse(self.out.exists())
+    def test_public_rejects_registry_change(self):
+        self.approve();self.services['services'][0]['summary_ko']='changed';self.save();self.assertRaises(ValueError,snapshot,self.root,'public')
+    def test_public_rejects_asset_change(self):
+        self.approve();self.write('explorer/app.mjs','changed');self.assertRaises(ValueError,snapshot,self.root,'public')
+    def test_public_rejects_extra_policy_input(self):
+        self.approve();p=publication_policy(self.root);p['inputs']['private-notes.txt']='0'*64;self.write(PUBLIC_POLICY,encoded(p).decode());self.assertRaises(ValueError,snapshot,self.root,'public')
+    def test_review_build_does_not_require_policy(self):
+        self.assertEqual(build(self.root,self.out)['publication'],'review_required')
+    def test_invalid_publication_mode(self):
+        self.assertRaises(ValueError,snapshot,self.root,'approved')
+    def test_policy_scope(self):
+        p=publication_policy(self.root);self.assertEqual(set(p['inputs']),set(PUBLIC_INPUTS));self.assertNotIn('private-notes.txt',p['inputs'])
     def test_actual_repo_snapshot(self):
         # CI runs against the real repository, not a fabricated production dataset.
         d=snapshot(ROOT);self.assertEqual(d['ecosystem_version'],(ROOT/'VERSION').read_text().strip());self.assertEqual(len(d['documents']),len(DOCS));self.assertTrue(d['nodes']);self.assertTrue(d['edges'])

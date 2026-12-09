@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a review-only static Explorer from the local, versioned metadata.
+"""Build a review or public static Explorer from the local, versioned metadata.
 No network calls, credentials, deployment, or whole-repository copies.
 """
 import argparse
@@ -71,7 +71,31 @@ def unique(rows, prefix):
     return result
 
 
-def snapshot(root=ROOT):
+PUBLIC_POLICY = 'explorer/publication.json'
+PUBLIC_INPUTS = tuple(sorted({'VERSION', 'graph/graph.json', 'registry/services.json',
+    'ontology/concepts.json', 'registry/agents.json', *(path for _,_,_,path in DOCS),
+    *('explorer/'+name for name in ASSETS)}))
+
+
+def blob_sha256(raw):
+    # SHA-256 Git blob object hash, independent of the local repository format.
+    return sha(f'blob {len(raw)}\0'.encode('ascii')+raw)
+
+
+def publication_policy(root):
+    return {'schema_version':'1.0', 'ecosystem_version':read_bytes(root,'VERSION').decode().strip(),
+            'inputs':{p:blob_sha256(read_bytes(root,p)) for p in PUBLIC_INPUTS}}
+
+
+def verify_publication(root):
+    actual=publication_policy(root)
+    if load(root,PUBLIC_POLICY)!=actual:
+        raise ValueError('Public input hashes differ from publication.json; review the changes and regenerate the policy in a PR')
+
+
+def snapshot(root=ROOT, publication='review_required'):
+    if publication not in {'review_required','public'}: raise ValueError('Invalid publication mode')
+    if publication=='public': verify_publication(root)
     version=read_bytes(root, 'VERSION').decode().strip()
     g=load(root, 'graph/graph.json'); s=load(root,'registry/services.json')
     c=load(root,'ontology/concepts.json'); a=load(root,'registry/agents.json')
@@ -113,10 +137,10 @@ def snapshot(root=ROOT):
         raw=read_bytes(root,path)
         if len(raw)>100_000: raise ValueError(f'Document too large: {path}')
         documents.append(dict(id=id_,title=ko,title_en=en,path=path,sha256=sha(raw),text=raw.decode('utf-8')))
-    return dict(schema_version='1.0',ecosystem_version=version,portal_commit=g['portal_commit'],snapshot_date=s['snapshot_date'],graph_sha256=sha(read_bytes(root,'graph/graph.json')),nodes=nodes,edges=edges,documents=documents,publication='review_required')
+    return dict(schema_version='1.0',ecosystem_version=version,portal_commit=g['portal_commit'],snapshot_date=s['snapshot_date'],graph_sha256=sha(read_bytes(root,'graph/graph.json')),nodes=nodes,edges=edges,documents=documents,publication=publication)
 
 
-def build(root, output):
+def build(root, output, publication='review_required'):
     root=root.resolve(); output=Path(output).absolute()
     if output.is_symlink() or any(p.is_symlink() for p in output.parents): raise ValueError('Symlink output path is not supported')
     output=output.resolve()
@@ -126,8 +150,8 @@ def build(root, output):
     if output==root/'.build': raise ValueError('Choose a child directory of .build')
     if output.exists() and (not output.is_dir() or any(p.name not in OUTPUTS or p.is_symlink() or not p.is_file() for p in output.iterdir())):
         raise ValueError('Output directory contains unrelated files')
-    data=snapshot(root); payload=encoded(data)
-    manifest=encoded(dict(schema_version='1.0',ecosystem_version=data['ecosystem_version'],portal_commit=data['portal_commit'],snapshot_sha256=sha(payload),publication='review_required'))
+    data=snapshot(root,publication); payload=encoded(data)
+    manifest=encoded(dict(schema_version='1.0',ecosystem_version=data['ecosystem_version'],portal_commit=data['portal_commit'],snapshot_sha256=sha(payload),publication=publication))
     assets={name:read_bytes(root,'explorer/'+name) for name in ASSETS}
     output.mkdir(parents=True,exist_ok=True)
     for name, raw in {**assets,'snapshot.json':payload,'manifest.json':manifest}.items():
@@ -136,10 +160,23 @@ def build(root, output):
 
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=ROOT/'.build/explorer');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--output',type=Path,default=ROOT/'.build/explorer')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--public',action='store_true',help='Build public snapshot; require reviewed input policy')
+    mode.add_argument('--refresh-public-policy',action='store_true',help='Write candidate input hashes for manual PR review; does not approve or deploy')
+    a=p.parse_args()
     try:
-        data=build(ROOT,a.output)
+        if a.refresh_public_policy:
+            # Validate metadata first, then generate a review candidate. Never run this in deployment CI.
+            snapshot(ROOT)
+            path=ROOT/PUBLIC_POLICY
+            if path.is_symlink(): raise ValueError('Symlink policy path')
+            path.write_bytes(encoded(publication_policy(ROOT)))
+            print('Candidate publication.json generated; maintainer PR review required.')
+            return
+        data=build(ROOT,a.output,'public' if a.public else 'review_required')
     except (ValueError,KeyError,TypeError,OSError) as exc:p.exit(1,f'Explorer build failed: {exc}\n')
-    print(f"Built review-only Explorer {data['ecosystem_version']}: {len(data['nodes'])} nodes, {len(data['edges'])} edges, {len(data['documents'])} documents.")
+    print(f"Built {data['publication']} Explorer {data['ecosystem_version']}: {len(data['nodes'])} nodes, {len(data['edges'])} edges, {len(data['documents'])} documents.")
 
 if __name__=='__main__':main()

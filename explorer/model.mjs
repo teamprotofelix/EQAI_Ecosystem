@@ -34,7 +34,7 @@ export function shortestPath(view,start,end) {
 export function searchDocs(docs,text=''){return docs.filter(d=>matches([d.title,d.title_en,d.path,d.text],text));}
 export function safeExternal(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password&&!/[\s\\]/.test(value)?u.href:null;}catch{return null;}}
 export function checkSnapshot(m,s){
-  if(m.schema_version!=='1.0'||s.schema_version!=='1.0'||m.ecosystem_version!==s.ecosystem_version||m.portal_commit!==s.portal_commit||m.publication!=='review_required'||s.publication!=='review_required'||!Array.isArray(s.nodes)||!Array.isArray(s.edges)||!Array.isArray(s.documents))throw Error('스냅샷 버전 또는 형식 불일치');
+  if(m.schema_version!=='1.0'||s.schema_version!=='1.0'||m.ecosystem_version!==s.ecosystem_version||m.portal_commit!==s.portal_commit||!['review_required','public'].includes(m.publication)||m.publication!==s.publication||!Array.isArray(s.nodes)||!Array.isArray(s.edges)||!Array.isArray(s.documents))throw Error('스냅샷 버전 또는 형식 불일치');
   const ids=new Set();for(const n of s.nodes){if(ids.has(n.id)||!Object.hasOwn(KINDS,n.kind)||!n.id.startsWith(n.kind+':')||typeof n.candidate!=='boolean'||!Array.isArray(n.aliases))throw Error('노드 형식 오류');ids.add(n.id);}
   const candidates=new Set(s.nodes.filter(n=>n.candidate).map(n=>n.id)),keys=new Set();
   for(const e of s.edges){const k=JSON.stringify([e.source,e.target,e.predicate]);if(keys.has(k)||e.source===e.target||!ids.has(e.source)||!ids.has(e.target)||!Object.hasOwn(VERIFY,e.verification)||((candidates.has(e.source)||candidates.has(e.target))&&e.verification!=='proposed'))throw Error('관계 무결성 오류');keys.add(k);}
