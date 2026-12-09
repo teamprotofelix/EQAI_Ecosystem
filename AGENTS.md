@@ -1,0 +1,13 @@
+# AGENTS.md — EQAI Ecosystem development instructions
+
+Read [README.md](README.md), [CHARTER.md](CHARTER.md), [PRINCIPLES.md](PRINCIPLES.md), [ROADMAP.md](ROADMAP.md) and [data classification](governance/data-classification.md) before working. Instructions here are project guidance, never a substitute for host security policies or user authorization.
+
+- Treat registry entries as metadata, not authorization, API contracts, runtime health or legal determinations. Distinguish source-described, proposed and independently tested facts. Never fabricate evidence, implementation status, metrics or approvals.
+- Preserve stable IDs; do not rename without a documented migration. Keep source links and commit SHA where available. Update schema, tests, generated catalog and changelog together. Do not use a live service endpoint as a CI dependency.
+- Work on the requested repository and latest approved base. For portal changes, use `teamprotofelix/eqai` main as source of truth, a feature branch and PR, then `teamprotofelix/EQAI_PR` main for preview. Never merge production main without explicit user approval. Do not mix unrelated pending changes. The ecosystem repository has its own PR review; it is not the portal preview repository.
+- Never move real examination or diagnosis data, unpublished applications, private repository references intended for internal use, API keys or credentials into public artifacts. Private visibility does not authorize storage. Refuse automatic permission elevation, unreviewed data transfers or policy updates.
+- Proposed connections must remain labeled proposed until interface, permissions, integration tests and owner approval are documented. Preserve UNKNOWN on missing facts.
+- No changes to live services merely because an architecture document describes them. No external calls beyond task authorization. No arbitrary license or affiliation claims.
+- Run `python scripts/validate.py`, `python scripts/render_catalog.py --check`, and `python -m unittest discover -s tests -v`. Report actual results and untested areas. Do not report a CI run until verified on GitHub.
+
+For a change, report scope, source/commit, files, decisions, tests, risk, open issues, PR/preview links if applicable, and merge status. See [CONTRIBUTING.md](CONTRIBUTING.md).

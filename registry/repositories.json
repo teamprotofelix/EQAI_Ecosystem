@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0",
+  "repositories": [
+    {
+      "id": "ecosystem",
+      "url": "https://github.com/teamprotofelix/EQAI_Ecosystem",
+      "role": "생태계 지식 및 아키텍처",
+      "visibility": "private_at_snapshot"
+    },
+    {
+      "id": "portal",
+      "url": "https://github.com/teamprotofelix/eqai",
+      "role": "운영 포털 원본",
+      "visibility": "public_at_snapshot"
+    },
+    {
+      "id": "preview",
+      "url": "https://github.com/teamprotofelix/EQAI_PR",
+      "role": "포털 검토 환경",
+      "visibility": "not_checked"
+    },
+    {
+      "id": "ai-spacetime-lab",
+      "url": "https://github.com/teamprotofelix/AI_Spacetime_Lab",
+      "role": "서비스 또는 연구 프로젝트",
+      "visibility": "not_checked"
+    },
+    {
+      "id": "ai-invention-office",
+      "url": "https://github.com/teamprotofelix/AI_Invention_Office",
+      "role": "서비스 또는 연구 프로젝트",
+      "visibility": "not_checked"
+    },
+    {
+      "id": "logos-01",
+      "url": "https://github.com/teamprotofelix/Logos_Symbolic_AI",
+      "role": "서비스 또는 연구 프로젝트",
+      "visibility": "public_at_snapshot"
+    }
+  ]
+}

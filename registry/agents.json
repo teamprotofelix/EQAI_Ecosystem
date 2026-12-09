@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "agents": [
+    {
+      "id": "marie",
+      "name": "Marie",
+      "service_ids": [
+        "marie-control"
+      ],
+      "role": "진단 업무 조율·자료 및 근거 검증 지원",
+      "verification": "source_described",
+      "execution_authorized": false,
+      "allowed_conceptual_actions": [
+        "문서 조회 지원",
+        "진단 초안",
+        "근거 검증 지원"
+      ],
+      "prohibited_actions": [
+        "무승인 데이터 전달",
+        "단독 확정",
+        "권한 확대"
+      ]
+    },
+    {
+      "id": "quri",
+      "name": "큐리 / Quri",
+      "service_ids": [
+        "quri-reviewer",
+        "quri-checklist"
+      ],
+      "role": "심사 오류 예방 및 자체 점검 지원",
+      "verification": "source_described",
+      "execution_authorized": false,
+      "allowed_conceptual_actions": [
+        "문제 후보 안내",
+        "확인할 근거 제안",
+        "체크리스트 안내"
+      ],
+      "prohibited_actions": [
+        "단독 반려 결정",
+        "무승인 규칙 변경"
+      ]
+    },
+    {
+      "id": "bara",
+      "name": "바라 / BARA",
+      "service_ids": [
+        "cafe-bara"
+      ],
+      "role": "일상·심사 업무 도구 안내",
+      "verification": "source_described",
+      "execution_authorized": false,
+      "allowed_conceptual_actions": [
+        "문서 편집 지원",
+        "번역 지원",
+        "메모 지원"
+      ],
+      "prohibited_actions": [
+        "무승인 전송",
+        "민감정보 외부 처리"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,846 @@
+{
+  "schema_version": "1.0",
+  "snapshot_date": "2026-12-09",
+  "portal_commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+  "services": [
+    {
+      "id": "cases",
+      "name": {
+        "ko": "심사사례 관리 시스템",
+        "en": "Case Management"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "knowledge"
+      ],
+      "url": "https://welcome.moip.ai.kr",
+      "repository": null,
+      "status": "live",
+      "display_label": "운영 중",
+      "audience": "진단·연구",
+      "summary_ko": "심사·진단 사례 관리 및 공유",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "diagnosis-criteria-archive",
+      "name": {
+        "ko": "진단기준 아카이브",
+        "en": "Assessment Criteria Archive"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "knowledge",
+        "work"
+      ],
+      "url": "https://eqrules.moip.ai.kr/",
+      "repository": null,
+      "status": "live",
+      "display_label": "운영 중",
+      "audience": "진단관",
+      "summary_ko": "심사품질 진단지침과 진단기준 안내",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "diagnosis-sheet",
+      "name": {
+        "ko": "진단시트",
+        "en": "Assessment Sheet"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work"
+      ],
+      "url": "https://sheet.eqai-6414.chatgpt.site/",
+      "repository": null,
+      "status": "live",
+      "display_label": "운영 중",
+      "audience": "진단관",
+      "summary_ko": "진단코드·기준에 따른 기록 관리 및 통계",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "ai-quality-survey",
+      "name": {
+        "ko": "AI 품질진단 시스템 설문조사",
+        "en": "AI Quality Assessment System Survey"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "knowledge"
+      ],
+      "url": "https://query.eqai-6414.chatgpt.site/",
+      "repository": null,
+      "status": "live",
+      "display_label": "운영 중",
+      "audience": "진단관",
+      "summary_ko": "사용 경험과 개선 의견 수집",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "marie-control",
+      "name": {
+        "ko": "Marie AI Control Center",
+        "en": "Marie AI Control Center"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://marie-control-center.inwardis.chatgpt.site/",
+      "repository": null,
+      "status": "new",
+      "display_label": "신규",
+      "audience": "진단관·심사품질",
+      "summary_ko": "PEQ Rule Engine과 KIPRIS PLUS 연계를 표방하는 진단 지원 작업 환경",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "skill-archive",
+      "name": {
+        "ko": "심사품질 진단 Skill 아카이브",
+        "en": "Examination Quality Skill Archive"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "knowledge",
+        "intelligence"
+      ],
+      "url": "https://skill.inwardis.chatgpt.site/",
+      "repository": null,
+      "status": "new",
+      "display_label": "신규",
+      "audience": "진단관·연구자",
+      "summary_ko": "전문가 규칙과 LLM을 결합한 통지서 진단 스킬 원리·가상 체험·버전 안내",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "quality",
+      "name": {
+        "ko": "진단관 지원 AI",
+        "en": "Diagnosis Support AI"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://quality.moip.ai.kr",
+      "repository": null,
+      "status": "live",
+      "display_label": "운영 중",
+      "audience": "진단관",
+      "summary_ko": "심사품질 진단 지원 AI",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "ambient-ai",
+      "name": {
+        "ko": "Ambient AI 진단시스템",
+        "en": "Ambient AI Diagnosis System"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "research"
+      ],
+      "url": "https://eqai.moip.ai.kr/ambient-ai.html",
+      "repository": null,
+      "status": "new",
+      "display_label": "운영 소개",
+      "audience": "진단관·연구자",
+      "summary_ko": "무지시형 선행진단과 결과 탑재·인간 검수 흐름 소개 및 가상 사례 체험",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "claims",
+      "name": {
+        "ko": "특허청구범위 리뷰 시스템",
+        "en": "Claims Review System"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://claims.moip.ai.kr/",
+      "repository": null,
+      "status": "live",
+      "display_label": "운영 중",
+      "audience": "특허 실무",
+      "summary_ko": "특허 청구범위 작성 및 검토 지원",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "openmodel",
+      "name": {
+        "ko": "Open Weights LLM Model",
+        "en": "Open Weights LLM"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "intelligence",
+        "research"
+      ],
+      "url": "https://lulu.moip.ai.kr",
+      "repository": null,
+      "status": "live",
+      "display_label": "운영 중",
+      "audience": "연구·개발",
+      "summary_ko": "오픈 웨이트 LLM 실험 및 추론",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "search-agent",
+      "name": {
+        "ko": "특실 검색 에이전트",
+        "en": "Patent Search Agent"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://patent.moip.ai.kr",
+      "repository": null,
+      "status": "beta",
+      "display_label": "베타",
+      "audience": "특허 실무",
+      "summary_ko": "청구범위를 기반으로 선행기술 탐색 및 순위화",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "prompt-manager",
+      "name": {
+        "ko": "특실심사-PromptManager",
+        "en": "Patent Exam Prompt Manager"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "knowledge",
+        "work"
+      ],
+      "url": "https://pm.moip.ai.kr",
+      "repository": null,
+      "status": "beta",
+      "display_label": "베타",
+      "audience": "특허 실무",
+      "summary_ko": "특허·실용신안 심사 프롬프트 관리",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "claimscheck",
+      "name": {
+        "ko": "청구항 분해기",
+        "en": "ClaimsCheck"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "intelligence",
+        "work"
+      ],
+      "url": "https://cc.moip.ai.kr",
+      "repository": null,
+      "status": "beta",
+      "display_label": "베타",
+      "audience": "특허 실무",
+      "summary_ko": "청구항·구성요소·종속 관계 분해 및 시각화",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "quri-reviewer",
+      "name": {
+        "ko": "AI 심사팀장 큐리",
+        "en": "Quri AI Review Lead"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "intelligence"
+      ],
+      "url": "https://aireviewer.moip.ai.kr/",
+      "repository": null,
+      "status": "beta",
+      "display_label": "베타",
+      "audience": "심사관",
+      "summary_ko": "최근 진단사례에 기반한 문제 및 확인 근거 안내",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "quri-checklist",
+      "name": {
+        "ko": "큐리의 심사 체크리스트",
+        "en": "Quri’s Examination Checklist"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "learning",
+        "work"
+      ],
+      "url": "https://checklist.moip.ai.kr/",
+      "repository": null,
+      "status": "beta",
+      "display_label": "베타",
+      "audience": "심사관",
+      "summary_ko": "빈번한 오류의 자기 점검; 실행 중 LLM 호출 없음으로 소개",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "arcade",
+      "name": {
+        "ko": "EQ오락실",
+        "en": "EQ Arcade"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "learning"
+      ],
+      "url": "https://enter.moip.ai.kr",
+      "repository": null,
+      "status": "new",
+      "display_label": "신규",
+      "audience": "전체",
+      "summary_ko": "심사 지식 게임 및 학습",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "contest",
+      "name": {
+        "ko": "아이디어 실험실",
+        "en": "Idea Lab"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://idealab.moip.ai.kr/",
+      "repository": null,
+      "status": "new",
+      "display_label": "신규",
+      "audience": "연구·학습",
+      "summary_ko": "심사품질 아이디어 및 AI 도구 실험",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "cafe-bara",
+      "name": {
+        "ko": "Cafe-BARA",
+        "en": "Cafe-BARA"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "learning"
+      ],
+      "url": "https://cafe-bara.inwardis.chatgpt.site/cafe-bara",
+      "repository": null,
+      "status": "new",
+      "display_label": "신규",
+      "audience": "심사·행정·일상",
+      "summary_ko": "문서 첨삭·번역·메모 등 AI 업무 지원",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "trademarkbot",
+      "name": {
+        "ko": "상표·디자인 비교봇",
+        "en": "Trademark & Design Compare"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "work",
+        "research"
+      ],
+      "url": "https://eqai.moip.ai.kr/trademarkbot/",
+      "repository": null,
+      "status": "paused",
+      "display_label": "일시정지",
+      "audience": "상표·디자인",
+      "summary_ko": "상표·디자인 비교 분석; 공개망 제약으로 일시정지로 표시",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "notice",
+      "name": {
+        "ko": "오늘의 심사품질",
+        "en": "Daily Examination Quality"
+      },
+      "catalog_section": "service",
+      "domains": [
+        "learning",
+        "knowledge"
+      ],
+      "url": "https://eqai.moip.ai.kr/notice",
+      "repository": null,
+      "status": "paused",
+      "display_label": "일시정지",
+      "audience": "전체",
+      "summary_ko": "심사품질 이슈와 브리핑",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "peq-rule-engine",
+      "name": {
+        "ko": "PEQ Rule Engine",
+        "en": "PEQ Rule Engine"
+      },
+      "catalog_section": "research",
+      "domains": [
+        "knowledge",
+        "intelligence",
+        "research"
+      ],
+      "url": "https://peqrule.moip.ai.kr/",
+      "repository": null,
+      "status": "research",
+      "display_label": "연구",
+      "audience": "진단관·연구자",
+      "summary_ko": "Fact–Rule–Evidence 기반 규칙 진단 및 근거 추적 연구·시연",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "markush-research",
+      "name": {
+        "ko": "Markush 청구항 심사 연구",
+        "en": "Markush Claim Examination Research"
+      },
+      "catalog_section": "research",
+      "domains": [
+        "research",
+        "knowledge"
+      ],
+      "url": "https://markush.caipex.site/",
+      "repository": null,
+      "status": "research",
+      "display_label": "연구",
+      "audience": "화학·특허 심사",
+      "summary_ko": "일반식·R 치환기·제외 조건 및 문헌 근거 연구",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "examination-quality-future",
+      "name": {
+        "ko": "심사품질의 미래 연구전시",
+        "en": "Future of Examination Quality"
+      },
+      "catalog_section": "research",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://research.caipex.site/",
+      "repository": null,
+      "status": "research",
+      "display_label": "연구전시",
+      "audience": "심사관·연구자·정책 담당",
+      "summary_ko": "가상 사건으로 근거·규칙·UNKNOWN·인간 검토 체험",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "noema-portal",
+      "name": {
+        "ko": "NOEMA 포털",
+        "en": "NOEMA Portal"
+      },
+      "catalog_section": "research",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://creative-lab.moip.ai.kr/",
+      "repository": null,
+      "status": "research",
+      "display_label": "창의 전시",
+      "audience": "전체",
+      "summary_ko": "AI 인지 및 표현 인터랙티브 연구·전시",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "continuity-dummy",
+      "name": {
+        "ko": "지식재산처 Continuity Dummy",
+        "en": "MOIP Continuity Dummy"
+      },
+      "catalog_section": "research",
+      "domains": [
+        "research",
+        "work"
+      ],
+      "url": "https://dummy.moip.ai.kr/",
+      "repository": null,
+      "status": "experimental",
+      "display_label": "실험용",
+      "audience": "업무 연속성·훈련",
+      "summary_ko": "비상시 업무 연속성 탐색 훈련·실험",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "ai-spacetime-lab",
+      "name": {
+        "ko": "AI Spacetime Lab",
+        "en": "AI Spacetime Lab"
+      },
+      "catalog_section": "research",
+      "domains": [
+        "research",
+        "learning"
+      ],
+      "url": "https://spacetime.moip.ai.kr/",
+      "repository": "https://github.com/teamprotofelix/AI_Spacetime_Lab",
+      "status": "research",
+      "display_label": "연구",
+      "audience": "학습자·연구자",
+      "summary_ko": "상대성이론·우주론 및 인과 구조 시뮬레이션",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "caipex",
+      "name": {
+        "ko": "CAIPEX",
+        "en": "CAIPEX"
+      },
+      "catalog_section": "partner",
+      "domains": [
+        "network",
+        "research"
+      ],
+      "url": "https://caipex.site",
+      "repository": null,
+      "status": "partner",
+      "display_label": "파트너",
+      "audience": "연구자",
+      "summary_ko": "AI 기반 지식재산 심사품질 학회로 소개",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "teamprotofelix",
+      "name": {
+        "ko": "TeamProtoFelix",
+        "en": "TeamProtoFelix"
+      },
+      "catalog_section": "partner",
+      "domains": [
+        "network",
+        "intelligence"
+      ],
+      "url": "https://protofelix.moip.ai.kr",
+      "repository": null,
+      "status": "partner",
+      "display_label": "파트너",
+      "audience": "개발자",
+      "summary_ko": "AI 개발팀으로 소개",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "ai-invention-office",
+      "name": {
+        "ko": "AI 발명 특허청 (AIO)",
+        "en": "AI Invention Office (AIO)"
+      },
+      "catalog_section": "partner",
+      "domains": [
+        "network",
+        "research"
+      ],
+      "url": "https://invention.moip.ai.kr/",
+      "repository": "https://github.com/teamprotofelix/AI_Invention_Office",
+      "status": "partner",
+      "display_label": "파트너",
+      "audience": "미확인",
+      "summary_ko": "AI 발명 기여와 근거를 기록·탐구하는 연구 플랫폼",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "portal_source",
+        "url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html",
+        "commit": "e8cfa52d1c2abeddd592f2ff8f0573716c59f74d",
+        "checked_on": "2026-12-09"
+      },
+      "notes": "운영 카드 상태 또는 연구·파트너 분류의 스냅샷; 실제 서비스 기능·권한·가용성 미검증."
+    },
+    {
+      "id": "logos-01",
+      "name": {
+        "ko": "LOGOS-01 Symbolic AI",
+        "en": "LOGOS-01 Symbolic AI"
+      },
+      "catalog_section": "candidate",
+      "domains": [
+        "intelligence",
+        "research"
+      ],
+      "url": "https://logos.moip.ai.kr/",
+      "repository": "https://github.com/teamprotofelix/Logos_Symbolic_AI",
+      "status": "proposed",
+      "display_label": "연계 후보",
+      "audience": "미확인",
+      "summary_ko": "기호 기반 AI 연구 프로젝트; 포털 카드 반영 전 후보",
+      "access": "unknown",
+      "runtime_health": "not_checked",
+      "implementation_version": null,
+      "provenance": {
+        "type": "candidate",
+        "url": "https://github.com/teamprotofelix/Logos_Symbolic_AI",
+        "commit": null,
+        "checked_on": "2026-12-09"
+      },
+      "notes": "공개 레포 존재 확인. 포털에 아직 없음. URL은 제안된 연결 주소이며 직접 접속 미검증."
+    }
+  ]
+}

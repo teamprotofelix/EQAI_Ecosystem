@@ -1,0 +1,23 @@
+# EQAI Ecosystem
+
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Founding draft v0.1.0. Metadata is not authorization or live availability.
+
+## Core
+- [README](README.md): scope, entry points, baseline
+- [Vision](VISION.md): mission and 2030 goals
+- [Charter](CHARTER.md): foundational governance
+- [Principles](PRINCIPLES.md): design constraints
+- [Roadmap](ROADMAP.md): planned work, not implemented claims
+- [Agent instructions](AGENTS.md): contribution and verification rules
+
+## Structured data
+- [Services](registry/services.json): source-listed and candidate entries
+- [Relationships](registry/relationships.json): described vs proposed connections
+- [Agents](registry/agents.json): conceptual roles, no runtime authorization
+- [Concepts](ontology/concepts.json): controlled vocabulary
+- [Architecture](architecture/ecosystem-overview.md): present scope and target architecture
+- [Data classification](governance/data-classification.md): public-safe boundaries
+
+## Optional
+- [Evaluation](evaluation/README.md): proposed evaluation methods
+- [Catalog](services/CATALOG.md): generated human-readable service list

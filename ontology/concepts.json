@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "status": "proposed",
+  "concepts": [
+    {
+      "id": "ambient-ai",
+      "label": "Ambient AI",
+      "definition_ko": "업무 이벤트에 내재된 승인된 AI 지원 방식"
+    },
+    {
+      "id": "agentic-ai",
+      "label": "Agentic AI",
+      "definition_ko": "도구와 역할을 조율해 업무 단계를 수행하는 AI 실행 방식"
+    },
+    {
+      "id": "fact",
+      "label": "Fact",
+      "definition_ko": "원문에 근거해 추출한 관찰 사실 또는 검토 대상 사실 후보"
+    },
+    {
+      "id": "rule",
+      "label": "Rule",
+      "definition_ko": "버전과 적용 조건이 명시된 판단 규칙"
+    },
+    {
+      "id": "evidence",
+      "label": "Evidence",
+      "definition_ko": "사실 또는 판단을 뒷받침하며 원문 위치를 추적할 수 있는 근거"
+    },
+    {
+      "id": "unknown",
+      "label": "UNKNOWN",
+      "definition_ko": "근거 부족이나 충돌로 판단을 유보하는 상태"
+    },
+    {
+      "id": "hitl",
+      "label": "Human-in-the-loop",
+      "definition_ko": "권한을 가진 인간이 검수·수정·보류·확정하는 절차"
+    },
+    {
+      "id": "neuro-symbolic-ai",
+      "label": "Neuro-symbolic AI",
+      "definition_ko": "규칙·기호 처리와 통계적 문맥 추론의 결합"
+    },
+    {
+      "id": "service-registry",
+      "label": "Service Registry",
+      "definition_ko": "서비스 식별자·메타데이터·출처를 구조화한 목록"
+    },
+    {
+      "id": "federation",
+      "label": "Federated Architecture",
+      "definition_ko": "독립 시스템을 공통 규격으로 연결하는 설계"
+    },
+    {
+      "id": "feedback-loop",
+      "label": "Feedback Loop",
+      "definition_ko": "승인된 피드백을 검증 및 개선에 환류하는 구조"
+    }
+  ]
+}

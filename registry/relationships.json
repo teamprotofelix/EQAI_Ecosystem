@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "relationships": [
+    {
+      "source_id": "marie-control",
+      "target_id": "peq-rule-engine",
+      "type": "uses",
+      "verification": "source_described",
+      "description": "포털 설명에 PEQ Rule Engine 연계 명시",
+      "source_url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source_id": "skill-archive",
+      "target_id": "peq-rule-engine",
+      "type": "extends",
+      "verification": "proposed",
+      "description": "규칙·LLM 지식의 구조적 공유 후보",
+      "source_url": null
+    },
+    {
+      "source_id": "cases",
+      "target_id": "quri-reviewer",
+      "type": "provides",
+      "verification": "proposed",
+      "description": "승인된 정제 사례 활용 후보; 실제 전달 경로 미확인",
+      "source_url": null
+    },
+    {
+      "source_id": "cases",
+      "target_id": "quri-checklist",
+      "type": "provides",
+      "verification": "proposed",
+      "description": "반복 오류 분류 공유 후보",
+      "source_url": null
+    },
+    {
+      "source_id": "diagnosis-criteria-archive",
+      "target_id": "peq-rule-engine",
+      "type": "provides",
+      "verification": "proposed",
+      "description": "승인된 규칙 원본과 버전 연계 후보",
+      "source_url": null
+    },
+    {
+      "source_id": "marie-control",
+      "target_id": "diagnosis-sheet",
+      "type": "provides",
+      "verification": "proposed",
+      "description": "검수 결과 기록 계약 후보",
+      "source_url": null
+    },
+    {
+      "source_id": "ai-quality-survey",
+      "target_id": "marie-control",
+      "type": "informs",
+      "verification": "proposed",
+      "description": "승인된 피드백 기반 개선 후보",
+      "source_url": null
+    },
+    {
+      "source_id": "claimscheck",
+      "target_id": "search-agent",
+      "type": "provides",
+      "verification": "proposed",
+      "description": "청구항 구조 전달 후보",
+      "source_url": null
+    },
+    {
+      "source_id": "logos-01",
+      "target_id": "peq-rule-engine",
+      "type": "extends",
+      "verification": "proposed",
+      "description": "기호 추론 연구 상호 참조 후보",
+      "source_url": null
+    },
+    {
+      "source_id": "caipex",
+      "target_id": "teamprotofelix",
+      "type": "collaborates_with",
+      "verification": "source_described",
+      "description": "포털 파트너 소개 문구; 계약 관계 미검증",
+      "source_url": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    }
+  ]
+}
