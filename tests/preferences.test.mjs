@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {normalizeTheme,normalizeLanguage,resolveTheme,translate} from '../explorer/preferences.mjs';
+test('theme choices and invalid fallback',()=>{for(const t of ['light','dark','system'])assert.equal(normalizeTheme(t),t);assert.equal(normalizeTheme('bad'),'system');assert.equal(normalizeTheme(null),'system');});
+test('system uses live OS preference',()=>{assert.equal(resolveTheme('system',true),'dark');assert.equal(resolveTheme('system',false),'light');assert.equal(resolveTheme('light',true),'light');assert.equal(resolveTheme('dark',false),'dark');});
+test('language choice fallback',()=>{for(const l of ['ko','en','ja'])assert.equal(normalizeLanguage(l),l);assert.equal(normalizeLanguage('xx'),'ko');});
+test('static UI in three languages',()=>{assert.equal(translate('지식 인텔리전스','ko'),'지식 인텔리전스');assert.equal(translate('지식 인텔리전스','en'),'Knowledge Intelligence');assert.equal(translate('지식 인텔리전스','ja'),'知識インテリジェンス');});
+test('dynamic counts',()=>{assert.equal(translate('64개 노드','en'),'64 nodes');assert.equal(translate('65 노드 / 120 관계','ja'),'65ノード / 120関係');assert.equal(translate('24개 일치 · 최대 20개 표시','en'),'24 matches · up to 20 shown');});
+test('names and directions',()=>{assert.equal(translate('청구항 분해','en'),'Claim Decomposition');assert.equal(translate('청구항 분해','ja'),'請求項分解');assert.equal(translate('근거 → 규칙','en'),'Evidence → Rule');assert.equal(translate('→ 개념 연결 · illustrates','ja'),'→ 概念関連 · illustrates');});
+test('provenance and unknown labels',()=>{assert.equal(translate('UNKNOWN · 일치하는 근거 없음','en'),'UNKNOWN · No matching evidence');assert.equal(translate('출처 기술','ja'),'出典記載');});
+test('unregistered text, hashes, IDs, and paths unchanged',()=>{for(const v of ['service:peq-rule-engine','registry/services.json','abc123','임의의 원문입니다.','  '])assert.equal(translate(v,'ja'),v);});
+test('preserve surrounding whitespace',()=>assert.equal(translate('  설계 분류 ','en'),'  Design classification '));
+test('baseline status parts',()=>assert.equal(translate('스냅샷 SHA-256 일치 · 포털 기준 abc123 · 실제 가용성 미검증 · 공개용 데이터','en'),'Snapshot SHA-256 matches · Portal baseline abc123 · Live availability unverified · Public data'));

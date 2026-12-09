@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.4.0 Knowledge Intelligence release. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.5.0 Connected Intelligence release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -46,3 +46,8 @@
 - [Evaluation protocol](evaluation/search-evaluation.md): curated synthetic regression set, metrics and limitations.
 - [Query fixtures](evaluation/search-queries.json): offline regression cases, no real case data.
 - [v0.4.0 release](releases/v0.4.0.md): scope, compatibility, test and deployment checklist.
+
+## Connected Intelligence
+- [Local read-only MCP](mcp/README.md): version-pinned public snapshot and six tools, no network server or execution.
+- [Explorer preferences](explorer/PREFERENCES.md): UI-only localization and local theme settings; preserve exact evidence.
+- [v0.5.0 release](releases/v0.5.0.md): changes and verification limitations.

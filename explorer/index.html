@@ -4,15 +4,16 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer"><title>EQAI Ecosystem Explorer</title>
-<link rel="stylesheet" href="styles.css"><script type="module" src="app.mjs"></script>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="preferences.css"><script type="module" src="preferences.mjs"></script><script type="module" src="app.mjs"></script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 이동</a>
-<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="EQAI Ecosystem Explorer 홈"><span class="logo" aria-hidden="true">EQ<span>AI</span></span><span class="brand-text">ECOSYSTEM<span>EXPLORER</span></span></a><div class="top-actions"><span class="version" id="version">v—</span><a class="portal-link" href="https://eqai.moip.ai.kr/" target="_blank" rel="noopener noreferrer">서비스 허브 ↗</a></div></div></header>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="EQAI Ecosystem Explorer 홈"><span class="logo" aria-hidden="true">EQ<span>AI</span></span><span class="brand-text">ECOSYSTEM<span>EXPLORER</span></span></a><div class="top-actions"><div class="preferences" aria-label="화면 설정"><div class="segmented" role="group" aria-label="테마"><button type="button" data-theme-choice="light" aria-pressed="false" title="라이트 모드">☀ <span>Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="다크 모드">☾ <span>Dark</span></button><button type="button" data-theme-choice="system" aria-pressed="true" title="시스템 모드">◐ <span>System</span></button></div><div class="segmented language" role="group" aria-label="언어"><button type="button" lang="ko" data-lang-choice="ko" aria-pressed="true" title="한국어">KO</button><button type="button" lang="en" data-lang-choice="en" aria-pressed="false" title="English">EN</button><button type="button" lang="ja" data-lang-choice="ja" aria-pressed="false" title="日本語">日本語</button></div></div><span class="version" id="version">v—</span><a class="portal-link" href="https://eqai.moip.ai.kr/" target="_blank" rel="noopener noreferrer">서비스 허브 ↗</a></div></div></header>
 <main id="main" class="shell">
 <section class="hero"><div class="eyebrow"><span class="dot"></span> KNOWLEDGE ATLAS <span class="preview-tag" id="publication-label">스냅샷 확인 중</span></div><h1>지식과 지능이<br><span>연결되는 세계.</span></h1><p>EQAI의 서비스, 에이전트, 개념과 연구의 관계를 탐색합니다. 운영 서비스의 실행 공간이 아닌, 생태계의 지식 지도입니다.</p><div id="metrics" class="metrics" aria-live="polite"><span>스냅샷 로딩 중…</span></div></section>
 <div class="notice" role="status" id="status">데이터를 확인하는 중입니다.</div>
 <noscript><p class="notice">Explorer를 사용하려면 JavaScript를 활성화해야 합니다.</p></noscript>
+<p id="source-language-note" class="hint source-language-note" hidden>원문과 등록 설명은 원래 언어로 유지됩니다. 검색은 등록된 한글·영문·별칭을 사용하세요.</p>
 <section id="workspace" hidden>
 <nav class="tabs" aria-label="탐색 모드"><button id="graph-tab" type="button" aria-pressed="true">지식 지도</button><button id="intelligence-tab" type="button" aria-pressed="false">지식 인텔리전스</button><button id="docs-tab" type="button" aria-pressed="false">문서 아카이브</button><button id="about-tab" type="button" aria-pressed="false">스냅샷 정보</button></nav>
 <section id="graph-panel" aria-label="지식 지도">

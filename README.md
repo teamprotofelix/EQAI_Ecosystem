@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.4.0 — Knowledge Intelligence | 2026-12-09 | PR proposal**
+**v0.5.0 — Connected Intelligence | 2026-12-09 | PR proposal**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -45,6 +45,14 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [AGENTS.md](AGENTS.md) | AI 개발 에이전트 지침 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
+
+## v0.5.0 Connected Intelligence
+
+공개용 스냅샷을 읽는 로컬 MCP stdio 서버를 추가한다. AI 에이전트는 서비스 목록, 노드 상세, 직접 관계, 근거 검색, 문서 줄 단위 조회 및 스냅샷 정보를 사용할 수 있다. v0.4 검색 엔진과 공개 스냅샷을 재사용하며, 쓰기·서비스 실행·HTTP 서버·원격 API 호출은 제공하지 않는다. MCP 2025-11-25 초기화 방식만 지원하는 로컬 프로토타입이다. GitHub Pages는 정적 파일 호스팅만 수행하므로 MCP 서버가 사이트 주소에서 자동으로 작동하는 것은 아니다.
+
+Explorer 상단에서 Light / Dark / System 테마와 한국어 / English / 日本語 화면 표시를 즉시 변경할 수 있다. 시스템 테마 변경을 따르며, 선택값은 지원되는 브라우저에서 로컬에 저장한다. 메뉴, 상태, 현재 등록된 노드·문서 명칭을 현지화하고 원문 인용·등록 설명·검색어·ID는 그대로 보존한다. 검색 데이터는 기존 등록 한글·영문·별칭을 사용한다.
+
+[MCP 설치 및 호출 계약](mcp/README.md) · [화면 설정 안내](explorer/PREFERENCES.md) · [v0.5.0 PR 안내](releases/v0.5.0.md)
 
 ## v0.4.0 Knowledge Intelligence
 
@@ -101,6 +109,7 @@ node --check explorer/intelligence.mjs
 node --test tests/*.test.mjs
 python scripts/build_explorer.py
 python scripts/build_explorer.py --public --output .build/public
+node scripts/smoke_mcp.mjs .build/public
 ```
 
 To refresh the generated catalog after a registry change, run `python scripts/render_catalog.py`. After a version or graph source change, run `python scripts/build_graph.py`. CI repeats these checks, builds review and public snapshots in separate temporary directories, and smoke-tests both without contacting service endpoints. Update the candidate publication policy using `python scripts/build_explorer.py --refresh-public-policy` only after reviewing changed public inputs; commit it in the same PR. CI never refreshes the policy itself. See [UPLOAD.md](UPLOAD.md) for upload details.
