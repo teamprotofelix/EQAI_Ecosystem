@@ -55,7 +55,8 @@ jobs:
         run: |
           node --check explorer/app.mjs
           node --check explorer/model.mjs
-          node --test tests/explorer.test.mjs
+          node --check explorer/intelligence.mjs
+          node --test tests/*.test.mjs
       - name: Build isolated review snapshot
         run: python scripts/build_explorer.py --output "$RUNNER_TEMP/eqai-explorer"
       - name: Browser smoke test
@@ -70,6 +71,10 @@ jobs:
 
       - name: Build public Explorer (reviewed input policy)
         run: python scripts/build_explorer.py --public --output "$RUNNER_TEMP/eqai-pages"
+      - name: Evaluate evidence retrieval (review and public snapshots)
+        run: |
+          node scripts/evaluate_search.mjs "$RUNNER_TEMP/eqai-explorer/snapshot.json"
+          node scripts/evaluate_search.mjs "$RUNNER_TEMP/eqai-pages/snapshot.json"
       - name: Browser smoke test (public snapshot)
         run: |
           if command -v google-chrome >/dev/null 2>&1; then
