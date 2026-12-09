@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 — 2026-12-09 (proposed Explorer Deployment)
+
+- Add a main-only Pages deployment job gated by existing validation and public browser smoke tests.
+- Separate review and public snapshot modes; require exact reviewed input hashes for public builds.
+- Preserve the domain configuration file and existing graph data; advance only the ecosystem version.
+- Do not claim DNS, TLS, Pages settings or remote deployment success before verification.
+
 ## 0.3.0 — 2026-12-09 (proposed Ecosystem Explorer release)
 
 - Add a responsive, read-only static knowledge map, node directory, bilingual metadata search, scope and relationship filters, explanatory path search and document reader.

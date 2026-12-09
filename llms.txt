@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.3.0 Ecosystem Explorer release. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.3.1 Explorer Deployment release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -35,3 +35,8 @@
 - [Snapshot builder](scripts/build_explorer.py): allowlisted, versioned metadata projection
 - [Release notes v0.3.0](releases/v0.3.0.md): changes, verification, compatibility and rollback
 - [Verification report](releases/v0.3.0-verification.md): executed checks and unverified areas
+
+
+## Deployment
+- [v0.3.1 Pages deployment](releases/v0.3.1.md): main-only validated public artifact, setup and rollback.
+- [Publication input hashes](explorer/publication.json): content-change gate, not proof of authorization or authenticity.

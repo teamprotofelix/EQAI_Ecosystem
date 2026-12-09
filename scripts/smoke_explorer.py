@@ -28,6 +28,7 @@ def smoke(site, browser_path=None, screenshots=None):
             ctx.route('**/*',route)
             page=ctx.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
             page.goto(url);expect(page.locator('#workspace')).to_be_visible();expect(page.locator('#version')).to_have_text('v'+snapshot['ecosystem_version']);expect(page.locator('#result-count')).to_have_text('64개 노드')
+            expect(page.locator('#publication-label')).to_have_text('공개 지식 스냅샷' if snapshot['publication']=='public' else '검토용 스냅샷');expect(page.locator('#publication-footer')).to_contain_text('공개용' if snapshot['publication']=='public' else '공개 배포 승인 필요')
             if screenshots:
                 screenshots.mkdir(parents=True,exist_ok=True);page.screenshot(path=str(screenshots/'desktop.png'),full_page=True)
             page.locator('#search').fill('큐리');expect(page.locator('#node-list button')).to_have_count(3)

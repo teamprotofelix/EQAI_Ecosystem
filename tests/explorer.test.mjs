@@ -24,3 +24,7 @@ test('version mismatch fails closed',()=>assert.throws(()=>checkSnapshot({...m,e
 test('duplicate ID fails closed',()=>assert.throws(()=>checkSnapshot(m,{...s,nodes:[...s.nodes,s.nodes[0]]})));
 test('dangling relationship fails closed',()=>assert.throws(()=>checkSnapshot(m,{...s,edges:[...s.edges,edge('agent:missing','concept:a','uses','classification')]})));
 test('candidate cannot be marked verified',()=>assert.throws(()=>checkSnapshot(m,{...s,edges:[...s.edges,edge('service:b','concept:a','uses','source_described')]})));
+
+test('public snapshot matches public manifest',()=>{const pub={...s,publication:'public'};assert.equal(checkSnapshot({...m,publication:'public'},pub),pub)});
+test('review and public modes cannot be mixed',()=>assert.throws(()=>checkSnapshot({...m,publication:'public'},s)));
+test('unknown publication mode rejected',()=>assert.throws(()=>checkSnapshot({...m,publication:'approved'},{...s,publication:'approved'})));
