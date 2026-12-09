@@ -8,7 +8,8 @@ from jsonschema import Draft202012Validator, FormatChecker
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = {'services':'registry/services.json', 'relationships':'registry/relationships.json',
            'agents':'registry/agents.json', 'repositories':'registry/repositories.json',
-           'concepts':'ontology/concepts.json'}
+           'concepts':'ontology/concepts.json', 'semantic-links':'ontology/semantic-links.json',
+           'graph':'graph/graph.json', 'synthetic-case':'evaluation/synthetic-cases/demo-01.json'}
 
 def load(path):
     def no_duplicates(pairs):
@@ -72,6 +73,11 @@ def validate(root=ROOT):
     for s in services:
         if s['repository'] and s['repository'] not in urls: errors.append(f"{s['id']}: missing repository registry entry")
     check_unique(data['concepts']['concepts'],lambda x:x['id'],'concepts',errors)
+    try:
+        from .validate_knowledge import check_knowledge
+    except ImportError:
+        from validate_knowledge import check_knowledge
+    check_knowledge(root, data, errors)
     return errors
 
 if __name__=='__main__':
@@ -79,4 +85,4 @@ if __name__=='__main__':
     if errors:
         print('\n'.join(errors),file=sys.stderr)
         sys.exit(1)
-    print('PASS: 5 JSON schemas, unique IDs, provenance, relationship and agent references, repository references.')
+    print('PASS: 8 JSON schemas, registry and ontology references, graph reproducibility, synthetic evidence integrity.')

@@ -1,0 +1,381 @@
+{
+  "schema_version": "1.0",
+  "links": [
+    {
+      "source": "concept:fact",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:rule",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:evidence",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:review",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:source-document",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:service-registry",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:synthetic-case",
+      "target": "concept:knowledge-artifact",
+      "predicate": "is_a",
+      "verification": "proposed",
+      "description": "제안된 개념 분류",
+      "reference": null
+    },
+    {
+      "source": "concept:neuro-symbolic-ai",
+      "target": "concept:symbolic-reasoning",
+      "predicate": "combines",
+      "verification": "proposed",
+      "description": "기호 추론 결합",
+      "reference": null
+    },
+    {
+      "source": "concept:neuro-symbolic-ai",
+      "target": "concept:contextual-reasoning",
+      "predicate": "combines",
+      "verification": "proposed",
+      "description": "문맥 추론 결합",
+      "reference": null
+    },
+    {
+      "source": "concept:ambient-ai",
+      "target": "concept:agentic-ai",
+      "predicate": "may_use",
+      "verification": "proposed",
+      "description": "승인된 에이전트 실행 기술 활용 가능",
+      "reference": null
+    },
+    {
+      "source": "concept:quality-assessment",
+      "target": "concept:hitl",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "인간 검토 원칙",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:fact",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "사실 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:rule",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "규칙 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:evidence",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "근거 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:evidence",
+      "target": "concept:source-document",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "원문 위치 참조",
+      "reference": null
+    },
+    {
+      "source": "concept:review",
+      "target": "concept:finding",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "검수 대상 판단 후보",
+      "reference": null
+    },
+    {
+      "source": "concept:finding",
+      "target": "concept:unknown",
+      "predicate": "may_use",
+      "verification": "proposed",
+      "description": "근거 부족 시 판단 유보",
+      "reference": null
+    },
+    {
+      "source": "concept:feedback-loop",
+      "target": "concept:evaluation",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "검증을 거친 개선",
+      "reference": null
+    },
+    {
+      "source": "concept:service-registry",
+      "target": "concept:provenance",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "출처 이력 관리",
+      "reference": null
+    },
+    {
+      "source": "concept:federation",
+      "target": "concept:data-minimization",
+      "predicate": "requires",
+      "verification": "proposed",
+      "description": "최소 정보 공유",
+      "reference": null
+    },
+    {
+      "source": "concept:service-registry",
+      "target": "concept:service-lifecycle",
+      "predicate": "references",
+      "verification": "proposed",
+      "description": "표시 상태 및 수명주기",
+      "reference": null
+    },
+    {
+      "source": "concept:synthetic-case",
+      "target": "concept:evaluation",
+      "predicate": "supports",
+      "verification": "proposed",
+      "description": "가상 검증 사례",
+      "reference": null
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "concept:fact",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "포털에 Fact 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "concept:rule",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "포털에 Rule 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:peq-rule-engine",
+      "target": "concept:evidence",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "포털에 Evidence 명시",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "concept:ambient-ai",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "업무 내재형 선행진단 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:ambient-ai",
+      "target": "concept:hitl",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "진단관 검수 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:claimscheck",
+      "target": "concept:claim-decomposition",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "청구항 구성요소 및 종속관계 분해 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:search-agent",
+      "target": "concept:prior-art-search",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "선행기술 검색 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "concept:unknown",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "UNKNOWN 상태 시연 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:examination-quality-future",
+      "target": "concept:hitl",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "사람의 검토 시연 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:quality",
+      "target": "concept:quality-assessment",
+      "predicate": "illustrates",
+      "verification": "source_described",
+      "description": "심사품질 진단 지원 소개",
+      "reference": "https://github.com/teamprotofelix/eqai/blob/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d/index.html"
+    },
+    {
+      "source": "service:logos-01",
+      "target": "concept:symbolic-reasoning",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:marie-control",
+      "target": "concept:agentic-ai",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:skill-archive",
+      "target": "concept:neuro-symbolic-ai",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:cases",
+      "target": "concept:feedback-loop",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:ai-quality-survey",
+      "target": "concept:feedback-loop",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:quri-reviewer",
+      "target": "concept:quality-assessment",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:quri-checklist",
+      "target": "concept:quality-assessment",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:openmodel",
+      "target": "concept:evaluation",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:search-agent",
+      "target": "concept:hybrid-retrieval",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:diagnosis-criteria-archive",
+      "target": "concept:rule",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:diagnosis-sheet",
+      "target": "concept:review",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:markush-research",
+      "target": "concept:claim-decomposition",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:ai-spacetime-lab",
+      "target": "concept:evaluation",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    },
+    {
+      "source": "service:continuity-dummy",
+      "target": "concept:federation",
+      "predicate": "illustrates",
+      "verification": "proposed",
+      "description": "연구 및 기능 연계 후보; 구현 미검증",
+      "reference": null
+    }
+  ]
+}

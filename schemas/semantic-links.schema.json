@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(service|agent|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(service|agent|concept|domain):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+          },
+          "predicate": {
+            "enum": [
+              "is_a",
+              "combines",
+              "may_use",
+              "requires",
+              "references",
+              "supports",
+              "illustrates"
+            ]
+          },
+          "verification": {
+            "enum": [
+              "proposed",
+              "source_described"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "predicate",
+          "verification",
+          "description",
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "schema_version",
+    "links"
+  ]
+}

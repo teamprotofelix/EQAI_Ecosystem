@@ -1,61 +1,290 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "status": "proposed",
   "concepts": [
     {
       "id": "ambient-ai",
       "label": "Ambient AI",
-      "definition_ko": "업무 이벤트에 내재된 승인된 AI 지원 방식"
+      "definition_ko": "업무 이벤트에 내재된 승인된 AI 지원 방식",
+      "label_ko": "업무 내재형 AI",
+      "kind": "workflow",
+      "aliases": [
+        "Zero-Prompt AI"
+      ],
+      "scope_ko": "업무 이벤트와 승인된 처리 경로를 설명하며 자율 확정 권한을 의미하지 않는다.",
+      "reference": "PRINCIPLES.md"
     },
     {
       "id": "agentic-ai",
       "label": "Agentic AI",
-      "definition_ko": "도구와 역할을 조율해 업무 단계를 수행하는 AI 실행 방식"
+      "definition_ko": "도구와 역할을 조율해 업무 단계를 수행하는 AI 실행 방식",
+      "label_ko": "에이전틱 AI",
+      "kind": "method",
+      "aliases": [
+        "Agentic orchestration"
+      ],
+      "scope_ko": "실행 기술이며 Ambient AI와 동일한 개념은 아니다.",
+      "reference": "PRINCIPLES.md"
     },
     {
       "id": "fact",
       "label": "Fact",
-      "definition_ko": "원문에 근거해 추출한 관찰 사실 또는 검토 대상 사실 후보"
+      "definition_ko": "원문에 근거해 추출한 관찰 사실 또는 검토 대상 사실 후보",
+      "label_ko": "사실",
+      "kind": "artifact",
+      "aliases": [
+        "관찰 사실"
+      ],
+      "scope_ko": "결론과 구분하고 근거가 부족한 관찰은 확정하지 않는다.",
+      "reference": "standards/evidence-standard.md"
     },
     {
       "id": "rule",
       "label": "Rule",
-      "definition_ko": "버전과 적용 조건이 명시된 판단 규칙"
+      "definition_ko": "버전과 적용 조건이 명시된 판단 규칙",
+      "label_ko": "규칙",
+      "kind": "artifact",
+      "aliases": [
+        "진단규칙"
+      ],
+      "scope_ko": "버전이 고정된 적용 조건이며 법령 또는 공식 기준을 대체하지 않는다.",
+      "reference": "standards/evidence-standard.md"
     },
     {
       "id": "evidence",
       "label": "Evidence",
-      "definition_ko": "사실 또는 판단을 뒷받침하며 원문 위치를 추적할 수 있는 근거"
+      "definition_ko": "사실 또는 판단을 뒷받침하며 원문 위치를 추적할 수 있는 근거",
+      "label_ko": "근거",
+      "kind": "artifact",
+      "aliases": [
+        "원문 근거"
+      ],
+      "scope_ko": "문서 위치와 원문 대조가 필요하다.",
+      "reference": "standards/evidence-standard.md"
     },
     {
       "id": "unknown",
       "label": "UNKNOWN",
-      "definition_ko": "근거 부족이나 충돌로 판단을 유보하는 상태"
+      "definition_ko": "근거 부족이나 충돌로 판단을 유보하는 상태",
+      "label_ko": "판단 유보",
+      "kind": "state",
+      "aliases": [
+        "불확실",
+        "UNKNOWN"
+      ],
+      "scope_ko": "부족·충돌·권한 제한 등에 대해 결과를 유보한다.",
+      "reference": "standards/evidence-standard.md"
     },
     {
       "id": "hitl",
       "label": "Human-in-the-loop",
-      "definition_ko": "권한을 가진 인간이 검수·수정·보류·확정하는 절차"
+      "definition_ko": "권한을 가진 인간이 검수·수정·보류·확정하는 절차",
+      "label_ko": "인간 검토",
+      "kind": "governance",
+      "aliases": [
+        "HITL",
+        "Human oversight"
+      ],
+      "scope_ko": "권한 있는 사람이 검토하고 확정한다.",
+      "reference": "standards/evidence-standard.md"
     },
     {
       "id": "neuro-symbolic-ai",
       "label": "Neuro-symbolic AI",
-      "definition_ko": "규칙·기호 처리와 통계적 문맥 추론의 결합"
+      "definition_ko": "규칙·기호 처리와 통계적 문맥 추론의 결합",
+      "label_ko": "신경기호 AI",
+      "kind": "method",
+      "aliases": [
+        "Neuro-symbolic reasoning"
+      ],
+      "scope_ko": "기호 처리와 문맥 추론의 결합을 말한다.",
+      "reference": "PRINCIPLES.md"
     },
     {
       "id": "service-registry",
       "label": "Service Registry",
-      "definition_ko": "서비스 식별자·메타데이터·출처를 구조화한 목록"
+      "definition_ko": "서비스 식별자·메타데이터·출처를 구조화한 목록",
+      "label_ko": "서비스 레지스트리",
+      "kind": "artifact",
+      "aliases": [
+        "서비스 목록"
+      ],
+      "scope_ko": "서비스 메타데이터이며 실행 권한은 아니다.",
+      "reference": "PRINCIPLES.md"
     },
     {
       "id": "federation",
       "label": "Federated Architecture",
-      "definition_ko": "독립 시스템을 공통 규격으로 연결하는 설계"
+      "definition_ko": "독립 시스템을 공통 규격으로 연결하는 설계",
+      "label_ko": "연합형 아키텍처",
+      "kind": "architecture",
+      "aliases": [
+        "Federated architecture"
+      ],
+      "scope_ko": "독립 서비스와 공통 규격을 분리한다.",
+      "reference": "PRINCIPLES.md"
     },
     {
       "id": "feedback-loop",
       "label": "Feedback Loop",
-      "definition_ko": "승인된 피드백을 검증 및 개선에 환류하는 구조"
+      "definition_ko": "승인된 피드백을 검증 및 개선에 환류하는 구조",
+      "label_ko": "피드백 순환",
+      "kind": "workflow",
+      "aliases": [
+        "Continuous improvement"
+      ],
+      "scope_ko": "승인된 개선 후보를 테스트와 검토를 거쳐 반영한다.",
+      "reference": "PRINCIPLES.md"
+    },
+    {
+      "id": "knowledge-artifact",
+      "label": "Knowledge Artifact",
+      "definition_ko": "식별·버전·출처를 관리하는 지식 단위",
+      "label_ko": "지식 산출물",
+      "kind": "artifact",
+      "aliases": [],
+      "scope_ko": "저장된 메타데이터의 종류이지 신뢰성 보증이 아니다.",
+      "reference": "knowledge/README.md"
+    },
+    {
+      "id": "finding",
+      "label": "Finding",
+      "definition_ko": "사실과 적용 규칙, 근거를 연결한 잠정 결과",
+      "label_ko": "판단 후보",
+      "kind": "artifact",
+      "aliases": [],
+      "scope_ko": "최종 행정 판단과 다르다.",
+      "reference": "standards/evidence-standard.md"
+    },
+    {
+      "id": "review",
+      "label": "Review",
+      "definition_ko": "사람의 확인·수정·보류 행위를 기록한 결과",
+      "label_ko": "검수 기록",
+      "kind": "artifact",
+      "aliases": [],
+      "scope_ko": "실제 승인 권한 및 개인정보는 별도 환경에서 관리한다.",
+      "reference": "standards/evidence-standard.md"
+    },
+    {
+      "id": "source-document",
+      "label": "Source Document",
+      "definition_ko": "관찰 사실과 근거를 확인할 수 있는 문서 단위",
+      "label_ko": "원문 문서",
+      "kind": "artifact",
+      "aliases": [],
+      "scope_ko": "원문은 승인된 환경에 유지한다.",
+      "reference": "standards/evidence-standard.md"
+    },
+    {
+      "id": "provenance",
+      "label": "Provenance",
+      "definition_ko": "원본 및 버전, 조회 시점, 검증 범위를 추적하는 정보",
+      "label_ko": "출처 이력",
+      "kind": "governance",
+      "aliases": [],
+      "scope_ko": "출처가 있다는 사실만으로 진실 또는 권한을 증명하지 않는다.",
+      "reference": "registry/README.md"
+    },
+    {
+      "id": "symbolic-reasoning",
+      "label": "Symbolic Reasoning",
+      "definition_ko": "명시적인 기호·관계·규칙에 따른 추론 방식",
+      "label_ko": "기호 추론",
+      "kind": "method",
+      "aliases": [],
+      "scope_ko": "연구 후보를 실제 진단 엔진 연계로 간주하지 않는다.",
+      "reference": "architecture/neuro-symbolic-ai.md"
+    },
+    {
+      "id": "contextual-reasoning",
+      "label": "Contextual Reasoning",
+      "definition_ko": "문장 및 문서 문맥을 고려한 해석 방식",
+      "label_ko": "문맥 추론",
+      "kind": "method",
+      "aliases": [],
+      "scope_ko": "LLM 추론은 원문 및 규칙 대조를 요구한다.",
+      "reference": "architecture/neuro-symbolic-ai.md"
+    },
+    {
+      "id": "hybrid-retrieval",
+      "label": "Hybrid Retrieval",
+      "definition_ko": "서로 다른 검색 방식의 결과를 조합하는 방법",
+      "label_ko": "혼합 검색",
+      "kind": "method",
+      "aliases": [],
+      "scope_ko": "개별 서비스의 구현을 자동으로 단정하지 않는다.",
+      "reference": "architecture/ecosystem-overview.md"
+    },
+    {
+      "id": "claim-decomposition",
+      "label": "Claim Decomposition",
+      "definition_ko": "청구항의 구성요소 및 종속관계를 구분하는 방법",
+      "label_ko": "청구항 분해",
+      "kind": "method",
+      "aliases": [],
+      "scope_ko": "분해 결과는 원문과 대조할 후보이다.",
+      "reference": "knowledge/README.md"
+    },
+    {
+      "id": "prior-art-search",
+      "label": "Prior Art Search",
+      "definition_ko": "심사에 참고할 선행 문헌 후보를 찾는 작업",
+      "label_ko": "선행기술 검색",
+      "kind": "method",
+      "aliases": [],
+      "scope_ko": "검색 순위만으로 법적 판단을 확정하지 않는다.",
+      "reference": "knowledge/README.md"
+    },
+    {
+      "id": "quality-assessment",
+      "label": "Quality Assessment",
+      "definition_ko": "근거와 기준으로 심사품질을 점검하는 업무",
+      "label_ko": "심사품질 진단",
+      "kind": "workflow",
+      "aliases": [],
+      "scope_ko": "공식 판단은 권한 있는 사람에게 남는다.",
+      "reference": "CHARTER.md"
+    },
+    {
+      "id": "data-minimization",
+      "label": "Data Minimization",
+      "definition_ko": "목적에 필요한 최소한의 정보만 처리하는 원칙",
+      "label_ko": "데이터 최소화",
+      "kind": "governance",
+      "aliases": [],
+      "scope_ko": "공개 레포에 실제 업무자료를 올리지 않는다.",
+      "reference": "governance/data-classification.md"
+    },
+    {
+      "id": "evaluation",
+      "label": "Evaluation",
+      "definition_ko": "사전에 정의한 기준과 검증 자료로 시스템의 한계를 확인하는 절차",
+      "label_ko": "성능 평가",
+      "kind": "method",
+      "aliases": [],
+      "scope_ko": "실측 없는 성능 수치를 주장하지 않는다.",
+      "reference": "evaluation/README.md"
+    },
+    {
+      "id": "service-lifecycle",
+      "label": "Service Lifecycle",
+      "definition_ko": "서비스의 제안·실험·운영·중단 등 상태 관리",
+      "label_ko": "서비스 수명주기",
+      "kind": "governance",
+      "aliases": [],
+      "scope_ko": "포털 배지와 실시간 가용성을 분리한다.",
+      "reference": "governance/service-lifecycle.md"
+    },
+    {
+      "id": "synthetic-case",
+      "label": "Synthetic Case",
+      "definition_ko": "실제 업무 자료와 분리해 만든 검증용 사례",
+      "label_ko": "가상 사례",
+      "kind": "artifact",
+      "aliases": [],
+      "scope_ko": "실제 사건 또는 공식 법적 판단으로 사용하지 않는다.",
+      "reference": "evaluation/synthetic-cases/README.md"
     }
   ]
 }

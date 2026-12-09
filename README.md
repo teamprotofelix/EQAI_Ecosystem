@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.1.0 — Foundation | 2026-12-09 | Founding draft for maintainer adoption**
+**v0.2.0 — Structured Knowledge | 2026-12-09 | Proposed release, review pending**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -46,6 +46,13 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | 초기 파일 업로드 및 로컬 검증 |
 
+## v0.2.0 Structured Knowledge
+
+- [온톨로지와 의미 관계](ontology/README.md): 안정적인 개념 ID, 한·영 이름, 정의, 범위, 관계 유형.
+- [지식 그래프](graph/README.md): 서비스·에이전트·개념·영역을 연결하는 자동 생성 데이터와 검색/탐색 도구.
+- [가상 Fact–Rule–Evidence 계약](standards/fact-rule-evidence.md): 원문 위치와 해시, 사실·규칙·근거·판단 후보 검증. 법률 판단 엔진이 아님.
+- [v0.2.0 변경 및 검토 안내](releases/v0.2.0.md): PR 범위, 호환성, 테스트 및 미검증 사항.
+
 ## Baseline / 초기 기준
 
 - EQAI portal source: [`e8cfa52`](https://github.com/teamprotofelix/eqai/commit/e8cfa52d1c2abeddd592f2ff8f0573716c59f74d) (2026-12-07 UTC).
@@ -61,6 +68,7 @@ Python 3.10+:
 python -m pip install -r requirements-dev.txt
 python scripts/validate.py
 python scripts/render_catalog.py --check
+python scripts/build_graph.py --check
 python -m unittest discover -s tests -v
 ```
 
