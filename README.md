@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.2.0 — Structured Knowledge | 2026-12-09 | Proposed release, review pending**
+**v0.3.0 — Ecosystem Explorer | 2026-12-09 | Proposed release, review pending**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -44,7 +44,20 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [evaluation/README.md](evaluation/README.md) | 평가 방법과 합격 기준 설계 |
 | [AGENTS.md](AGENTS.md) | AI 개발 에이전트 지침 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
-| [UPLOAD.md](UPLOAD.md) | 초기 파일 업로드 및 로컬 검증 |
+| [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
+
+## v0.3.0 Ecosystem Explorer
+
+읽기 전용 지식 지도, 6개 영역 탐색, 한·영 검색, 관계 상태 필터, 무방향 최단 경로, 문서 아카이브 및 범위별 JSON 내보내기를 제공한다. 기존 원본 서비스 목록과 온톨로지를 수정하지 않고, 버전 고정 그래프에서 별도 검토용 사이트를 생성한다. 후보·제안 관계는 기본 표시에서 제외된다. 이는 보안 접근 제어가 아니다.
+
+```sh
+python scripts/build_explorer.py
+python -m http.server 8080 --bind 127.0.0.1 --directory .build/explorer
+```
+
+브라우저에서 `http://localhost:8080/`을 열면 된다. Python 3.10+ 및 현대 브라우저를 사용한다. 브라우저가 SHA-256 검증을 수행하려면 localhost 또는 HTTPS가 필요하다. 소스 디렉터리나 전체 레포를 웹에 게시하지 않는다. 공개 배포는 별도 승인 사항이다.
+
+[Explorer 개발·검토 가이드](explorer/README.md) · [v0.3.0 PR 안내](releases/v0.3.0.md)
 
 ## v0.2.0 Structured Knowledge
 
@@ -62,7 +75,7 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 
 ## Validate locally
 
-Python 3.10+:
+Python 3.10+ and Node.js 22+:
 
 ```sh
 python -m pip install -r requirements-dev.txt
@@ -70,9 +83,13 @@ python scripts/validate.py
 python scripts/render_catalog.py --check
 python scripts/build_graph.py --check
 python -m unittest discover -s tests -v
+node --check explorer/app.mjs
+node --check explorer/model.mjs
+node --test tests/explorer.test.mjs
+python scripts/build_explorer.py
 ```
 
-To refresh the generated catalog after a registry change, run `python scripts/render_catalog.py`. CI repeats these checks without contacting service endpoints. See [UPLOAD.md](UPLOAD.md) for upload details.
+To refresh the generated catalog after a registry change, run `python scripts/render_catalog.py`. After a version or graph source change, run `python scripts/build_graph.py`. CI repeats the checks, builds a separate temporary review snapshot and runs a browser smoke test without contacting service endpoints. See [UPLOAD.md](UPLOAD.md) for upload details.
 
 ## Scope & rights
 
