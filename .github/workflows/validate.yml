@@ -10,16 +10,26 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
+      - name: Select Git object format
+        id: git-format
+        run: |
+          case ${#EXPECTED_SHA} in
+            40) echo "format=sha1" >> "$GITHUB_OUTPUT" ;;
+            64) echo "format=sha256" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unsupported Git commit ID length" >&2; exit 1 ;;
+          esac
       - uses: actions/checkout@v4
+        env:
+          GIT_DEFAULT_HASH: ${{ steps.git-format.outputs.format }}
         with:
           repository: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
           # Use a named ref so checkout can resolve both SHA-1 and SHA-256 repositories.
           ref: ${{ github.event_name == 'pull_request' && format('refs/heads/{0}', github.head_ref) || github.ref }}
           persist-credentials: false
       - name: Verify checked-out revision
-        env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           actual_sha=$(git rev-parse HEAD)
           if [ "$actual_sha" != "$EXPECTED_SHA" ]; then
