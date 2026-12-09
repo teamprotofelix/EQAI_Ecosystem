@@ -56,6 +56,8 @@ jobs:
           node --check explorer/app.mjs
           node --check explorer/model.mjs
           node --check explorer/intelligence.mjs
+          node --check explorer/preferences.mjs
+          node --check mcp/server.mjs
           node --test tests/*.test.mjs
       - name: Build isolated review snapshot
         run: python scripts/build_explorer.py --output "$RUNNER_TEMP/eqai-explorer"
@@ -82,6 +84,17 @@ jobs:
           else
             python scripts/smoke_explorer.py --site "$RUNNER_TEMP/eqai-pages"
           fi
+      - name: MCP stdio integration (public snapshot)
+        run: node scripts/smoke_mcp.mjs "$RUNNER_TEMP/eqai-pages"
+      - name: Theme and language browser checks (both snapshots)
+        run: |
+          for site in "$RUNNER_TEMP/eqai-explorer" "$RUNNER_TEMP/eqai-pages"; do
+            if command -v google-chrome >/dev/null 2>&1; then
+              python scripts/smoke_preferences.py --site "$site" --browser "$(command -v google-chrome)"
+            else
+              python scripts/smoke_preferences.py --site "$site"
+            fi
+          done
       - name: Upload validated Pages artifact
         if: github.repository == 'teamprotofelix/EQAI_Ecosystem' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
         uses: actions/upload-pages-artifact@v4
