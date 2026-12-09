@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.0 — 2026-12-09 (proposed Knowledge Intelligence)
+
+- Add deterministic ranked retrieval across services, concepts, agents, domains, direct relations and selected document lines.
+- Add an evidence inspector with exact line quotation, SHA-256, record IDs, relation direction and verification labels, plus navigation to existing graph/document views.
+- Distinguish matched, unknown and invalid queries; default to excluding candidate nodes and proposed edges. No generated legal judgments or external requests.
+- Add a curated synthetic search suite, evaluation runner, 24 unit tests and browser regression checks; evaluate both review and public builds before deployment.
+- Retain existing metadata, graph structure and Pages deployment guard; add one web asset to the approved input policy.
+
 ## 0.3.1 — 2026-12-09 (proposed Explorer Deployment)
 
 - Add a main-only Pages deployment job gated by existing validation and public browser smoke tests.

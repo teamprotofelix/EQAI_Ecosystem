@@ -14,7 +14,7 @@
 <div class="notice" role="status" id="status">데이터를 확인하는 중입니다.</div>
 <noscript><p class="notice">Explorer를 사용하려면 JavaScript를 활성화해야 합니다.</p></noscript>
 <section id="workspace" hidden>
-<nav class="tabs" aria-label="탐색 모드"><button id="graph-tab" type="button" aria-pressed="true">지식 지도</button><button id="docs-tab" type="button" aria-pressed="false">문서 아카이브</button><button id="about-tab" type="button" aria-pressed="false">스냅샷 정보</button></nav>
+<nav class="tabs" aria-label="탐색 모드"><button id="graph-tab" type="button" aria-pressed="true">지식 지도</button><button id="intelligence-tab" type="button" aria-pressed="false">지식 인텔리전스</button><button id="docs-tab" type="button" aria-pressed="false">문서 아카이브</button><button id="about-tab" type="button" aria-pressed="false">스냅샷 정보</button></nav>
 <section id="graph-panel" aria-label="지식 지도">
 <div class="section-label"><h2>생태계 영역</h2><span>영역을 선택해 관계를 탐색하세요</span></div><div id="domains" class="domains"></div>
 <div class="explore-layout">
@@ -31,6 +31,13 @@
 <div class="path-box"><h3>관계 경로 찾기</h3><p class="hint">현재 선택에서 목표까지의 무방향 최단 경로입니다. 실행 흐름이 아닙니다.</p><label for="path-target">목표 노드</label><div class="path-controls"><select id="path-target"></select><button id="path-find" type="button" class="primary">찾기</button></div><div id="path-result" aria-live="polite" class="path-result"></div></div></section>
 <aside class="panel detail" aria-label="노드 상세"><div class="panel-heading"><div class="kicker">03 / INSPECTOR</div><h2>노드 상세</h2></div><div id="detail"></div><div class="section-label detail-label"><h3>직접 연결</h3><span id="relation-count"></span></div><div id="relations" class="relations"></div></aside>
 </div></section>
+<section id="intelligence-panel" hidden aria-label="지식 인텔리전스">
+<div class="panel intelligence-head"><div class="kicker">KNOWLEDGE INTELLIGENCE / 01</div><h2>근거 기반 지식 검색</h2><p class="hint">서비스, 개념, 문서 원문 및 등록된 관계에서 검색합니다. LLM 답변이나 법적 판단을 생성하지 않습니다. 모든 검색어가 한 레코드 또는 문서 한 줄에서 일치해야 합니다. 후보 제외는 노드·관계에 적용되며 공개 문서의 후보 언급은 검색될 수 있습니다.</p>
+<label for="intel-query">검색어 (한글·영문·별칭)</label><div class="intel-input"><input type="search" id="intel-query" maxlength="160" placeholder="예: PEQ Rule Engine, 근거, 인간 검토" autocomplete="off"><button class="primary" id="intel-run" type="button">근거 검색</button></div>
+<div class="intel-filters"><div><label for="intel-kind">검색 범위</label><select id="intel-kind"><option value="all">전체</option><option value="service">서비스</option><option value="concept">개념</option><option value="agent">에이전트</option><option value="domain">영역</option><option value="relationship">관계</option><option value="document">문서 원문</option></select></div><label class="check"><input id="intel-proposed" type="checkbox"> 연계 제안·후보 포함</label></div>
+<div class="intel-examples" aria-label="검색 예시"><button type="button" data-query="PEQ Rule Engine">PEQ Rule Engine</button><button type="button" data-query="인간 검토">인간 검토</button><button type="button" data-query="UNKNOWN">UNKNOWN</button></div></div>
+<div class="intel-grid"><section class="panel"><div class="section-label"><h2>검색 근거</h2><span id="intel-status" role="status">검색어를 입력하세요.</span></div><div id="intel-results"></div></section><aside class="panel" aria-label="근거 상세"><div class="kicker">EVIDENCE / 02</div><h2>선택 근거</h2><div id="intel-evidence"><p class="hint">검색 결과를 선택하면 일치한 원문과 출처를 확인할 수 있습니다.</p></div></aside></div>
+</section>
 <section id="docs-panel" hidden aria-label="문서 아카이브"><div class="doc-layout"><aside class="panel doc-nav"><div class="kicker">LIBRARY / 01</div><h2>생태계 문서</h2><label for="doc-search">문서 내용 검색</label><input id="doc-search" type="search" placeholder="제목·본문 검색"><div id="doc-count" class="hint" aria-live="polite"></div><div id="doc-list"></div></aside><article class="panel reader" id="reader" aria-label="선택 문서"></article></div></section>
 <section id="about-panel" hidden aria-label="스냅샷 정보"><div class="panel about"><div class="kicker">PROVENANCE / 01</div><h2>검증과 출처</h2><div id="about"></div><button id="export" class="primary" type="button">현재 관계 범위 JSON 내보내기</button><p class="hint">현재 관계 표시 범위만 내보냅니다. 문서·서비스 URL·권한 정보는 포함하지 않습니다. 검색어·유형·영역은 목록 필터일 뿐 내보내기 범위를 제한하지 않습니다.</p></div></section>
 </section></main>

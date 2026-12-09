@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.3.1 — Explorer Deployment | 2026-12-09 | Deployment PR proposal**
+**v0.4.0 — Knowledge Intelligence | 2026-12-09 | PR proposal**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -45,6 +45,12 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [AGENTS.md](AGENTS.md) | AI 개발 에이전트 지침 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
+
+## v0.4.0 Knowledge Intelligence
+
+Explorer의 **지식 인텔리전스** 탭에서 서비스·개념·에이전트·영역·등록 관계·문서 원문을 통합 검색한다. 검색어를 정규화하고 한 레코드 내 모든 검색어가 일치하는 결과만 결정적으로 순위화한다. 원문 줄 번호·정확한 인용·문서 SHA-256, 레코드 ID 및 등록 관계의 방향·상태·참조를 제공한다. 결과 없음은 UNKNOWN이며 새로운 사실의 추론이나 법적 판단을 생성하지 않는다. 후보/제안 관계는 명시적 포함 선택이 없으면 결과에서 제외한다(공개 문서의 언급은 계속 검색 가능).
+
+[Explorer](https://ecosystem.moip.ai.kr/) · [검색 평가 안내](evaluation/search-evaluation.md) · [v0.4.0 PR 안내](releases/v0.4.0.md)
 
 ## v0.3.1 Explorer Deployment
 
@@ -91,7 +97,8 @@ python scripts/build_graph.py --check
 python -m unittest discover -s tests -v
 node --check explorer/app.mjs
 node --check explorer/model.mjs
-node --test tests/explorer.test.mjs
+node --check explorer/intelligence.mjs
+node --test tests/*.test.mjs
 python scripts/build_explorer.py
 python scripts/build_explorer.py --public --output .build/public
 ```

@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "description": "Curated synthetic regression queries over the pinned EQAI public metadata. Not a representative accuracy benchmark.",
+  "cases": [
+    {"id":"q01","query":"PEQ Rule Engine","kind":"all","expected":"service:peq-rule-engine","max_rank":1},
+    {"id":"q02","query":"근거","kind":"concept","expected":"concept:evidence","max_rank":1},
+    {"id":"q03","query":"UNKNOWN","kind":"concept","expected":"concept:unknown","max_rank":1},
+    {"id":"q04","query":"큐리","kind":"service","expected":"service:quri-reviewer","max_rank":2},
+    {"id":"q05","query":"Fact Rule Evidence","kind":"document","expected":"document:evidence","max_rank":3},
+    {"id":"q06","query":"Marie AI Control Center PEQ Rule Engine","kind":"relationship","expected":"relationship:[\"service:marie-control\",\"service:peq-rule-engine\",\"uses\"]","max_rank":1},
+    {"id":"q07","query":"LOGOS-01","kind":"service","expected":null},
+    {"id":"q08","query":"LOGOS-01","kind":"service","include_proposed":true,"expected":"service:logos-01","max_rank":1},
+    {"id":"q09","query":"청구항 분해","kind":"concept","expected":"concept:claim-decomposition","max_rank":1},
+    {"id":"q10","query":"xyzzy-not-in-eqai","kind":"all","expected":null},
+    {"id":"q11","query":"데이터 최소화","kind":"concept","expected":"concept:data-minimization","max_rank":1},
+    {"id":"q12","query":"생태계 헌장","kind":"document","expected":"document:charter","max_rank":1},
+    {"id":"q13","query":"HITL","kind":"concept","expected":"concept:hitl","max_rank":1},
+    {"id":"q14","query":"AI Spacetime Lab","kind":"service","expected":"service:ai-spacetime-lab","max_rank":1},
+    {"id":"q15","query":"NEURO SYMBOLIC AI","kind":"concept","expected":"concept:neuro-symbolic-ai","max_rank":1},
+    {"id":"q16","query":"Ｍａｒｉｅ","kind":"agent","expected":"agent:marie","max_rank":1},
+    {"id":"q17","query":"실무","kind":"domain","expected":"domain:work","max_rank":1},
+    {"id":"q18","query":"LOGOS PEQ Rule Engine","kind":"relationship","expected":null},
+    {"id":"q19","query":"LOGOS PEQ Rule Engine","kind":"relationship","include_proposed":true,"expected":"relationship:[\"service:logos-01\",\"service:peq-rule-engine\",\"extends\"]","max_rank":1},
+    {"id":"q20","query":"인간 검토","kind":"concept","expected":"concept:hitl","max_rank":1},
+    {"id":"q21","query":"진단시트","kind":"service","expected":"service:diagnosis-sheet","max_rank":1},
+    {"id":"q22","query":"quantum nonexistent zzq","kind":"all","expected":null},
+    {"id":"q23","query":"제12조 중단 및 복구","kind":"document","expected":"document:charter","max_rank":1},
+    {"id":"q24","query":"선행기술 검색","kind":"concept","expected":"concept:prior-art-search","max_rank":1}
+  ]
+}

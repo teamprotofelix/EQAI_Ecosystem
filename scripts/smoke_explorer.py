@@ -44,6 +44,24 @@ def smoke(site, browser_path=None, screenshots=None):
             with page.expect_download() as event:page.locator('#export').click()
             exported=json.loads(Path(event.value.path()).read_text());assert len(exported['nodes'])==64 and len(exported['edges'])==73;assert 'documents' not in exported;assert not any(n['candidate'] or 'detail' in n for n in exported['nodes']);assert not any(e['verification']=='proposed' for e in exported['edges'])
             page.locator('#graph-tab').click();page.locator('#reset').click();page.locator('#domain').select_option('domain:work');before=page.locator('#node-list button').count();page.locator('#verification').select_option('source_described');assert page.locator('#node-list button').count()==before
+            # Evidence search: exact records, source line, candidate scope, and no-result state.
+            page.locator('#intelligence-tab').click()
+            page.locator('#intel-query').fill('PEQ Rule Engine');page.locator('#intel-query').press('Enter')
+            expect(page.locator('#intel-results button').first).to_have_attribute('data-id','service:peq-rule-engine')
+            expect(page.locator('#intel-evidence')).to_contain_text('registry/services.json');expect(page.locator('#intel-evidence')).to_contain_text('직접 등록된 관계')
+            page.locator('#intel-evidence button').click();expect(page.locator('#map-title')).to_have_text('PEQ Rule Engine')
+            page.locator('#intelligence-tab').click();page.locator('#intel-kind').select_option('document');page.locator('#intel-query').fill('제12조 중단 및 복구');page.locator('#intel-run').click()
+            expect(page.locator('#intel-evidence')).to_contain_text('CHARTER.md');expect(page.locator('#intel-evidence')).to_contain_text('원문 줄 번호');expect(page.locator('#intel-evidence .intel-quote')).to_have_text('## 제12조 중단 및 복구')
+            page.locator('#intel-evidence button').click();expect(page.locator('#reader')).to_contain_text('제12조 중단 및 복구')
+            page.locator('#intelligence-tab').click();page.locator('#intel-kind').select_option('service');page.locator('#intel-query').fill('LOGOS-01');page.locator('#intel-run').click();expect(page.locator('#intel-status')).to_contain_text('UNKNOWN')
+            page.locator('#intel-proposed').check();page.locator('#intel-run').click();expect(page.locator('#intel-evidence')).to_contain_text('연계 후보')
+            page.locator('#intel-proposed').uncheck();expect(page.locator('#intel-results button')).to_have_count(0);expect(page.locator('#intel-evidence')).not_to_contain_text('LOGOS-01')
+            page.locator('#intel-kind').select_option('all');page.locator('#intel-query').fill('xyzzy-not-in-eqai');page.locator('#intel-run').click();expect(page.locator('#intel-status')).to_contain_text('UNKNOWN')
+            page.locator('#intel-query').fill('PEQ Rule Engine');page.locator('#intel-run').click()
+            if screenshots:page.screenshot(path=str(screenshots/'intelligence-desktop.png'),full_page=True)
+            page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');expect(page.locator('#intel-evidence')).to_be_visible()
+            if screenshots:page.screenshot(path=str(screenshots/'intelligence-mobile.png'),full_page=True)
+            page.locator('#graph-tab').click()
             # 390px mobile viewport; controls and panels must not overflow horizontally.
             page.set_viewport_size({'width':390,'height':844});page.locator('#reset').click();assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');expect(page.locator('#map')).to_be_visible();page.locator('#docs-tab').click();page.locator('#doc-search').fill('');assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');expect(page.locator('#reader')).to_be_visible()
             if screenshots:
@@ -56,7 +74,7 @@ def smoke(site, browser_path=None, screenshots=None):
             browser.close()
     finally:
         server.shutdown();server.server_close();thread.join()
-    print('PASS: Chromium desktop/mobile, candidate filtering, search, path, keyboard, docs, scoped export, filter independence, no external requests, hash mismatch failure.')
+    print('PASS: Chromium desktop/mobile, candidate filtering, search, path, keyboard, docs, scoped export, filter independence, evidence search and citation, no external requests, hash mismatch failure.')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--site',type=Path,required=True);parser.add_argument('--browser');parser.add_argument('--screenshots',type=Path);args=parser.parse_args();smoke(args.site.resolve(),args.browser,args.screenshots)

@@ -22,9 +22,15 @@ For a change, report scope, source/commit, files, decisions, tests, risk, open i
 
 - Read [Explorer guide](explorer/README.md) and [v0.3.0 release](releases/v0.3.0.md). Keep the Explorer read-only, independent of portal deployment, and based on local versioned metadata. Never publish the entire source repository or its build output without explicit publication approval.
 - Build with `python scripts/build_explorer.py`. Preserve the document and metadata allowlist, same-origin static fetches, strict text rendering, explicit proposed/candidate scope, and fail-closed SHA-256 consistency check. A hash is not a signature; a visibility filter is not access control.
-- Run `node --test tests/explorer.test.mjs`, the new Python build tests, and the browser smoke test when available. The static output `.build/` is generated and ignored. Retain the existing checkout commit guard and CI checks. Report any browser, hosting, accessibility or runtime checks not performed.
+- Run `node --test tests/*.test.mjs`, the new Python build tests, and the browser smoke test when available. The static output `.build/` is generated and ignored. Retain the existing checkout commit guard and CI checks. Report any browser, hosting, accessibility or runtime checks not performed.
 
 ## Explorer deployment (v0.3.1)
 
 - Public builds require `explorer/publication.json` to match all declared inputs. Review any changed input (including document text and proposed relations) before running `python scripts/build_explorer.py --refresh-public-policy`; include the generated candidate policy in the PR. Never regenerate it automatically in CI.
 - Verify both review and public builds. Only `main` of the designated ecosystem repository may deploy through the Pages job after all validation succeeds; do not deploy feature branches or the raw repository. Preserve existing CNAME, portal deployment separation, and maintainer review.
+
+## Knowledge Intelligence (v0.4)
+
+- Read [search evaluation](evaluation/search-evaluation.md). Search rankings are lexical relevance, not reliability, factual certainty or legal analysis. Never generate or merge purported source quotes from separate lines. Preserve exact document text, line number, hashes, record ID, relationship direction, reference and verification.
+- Keep no-match UNKNOWN separate from invalid input. Candidate nodes and proposed edges require explicit opt-in; document mentions are not hidden. Do not send queries or snapshots to external services.
+- Run `node --test tests/*.test.mjs` and `node scripts/evaluate_search.mjs .build/explorer/snapshot.json` after building; evaluate the public snapshot too. Do not weaken the gold queries to hide regressions. All public inputs, including `explorer/intelligence.mjs`, remain subject to the publication policy.
