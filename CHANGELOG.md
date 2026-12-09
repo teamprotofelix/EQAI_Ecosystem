@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-09 (proposed Connected Intelligence)
+
+- Add six read-only local MCP stdio tools over a version-pinned public snapshot, with SHA-256 and document hash checks, input validation and candidate opt-in.
+- Add Light / Dark / System and Korean / English / Japanese display controls; preserve source text and search values. Store preferences locally only.
+- Add 27 JavaScript tests, subprocess MCP integration checks and browser preference checks for both snapshots. Keep existing validation and main-only Pages deployment.
+- Expand public inputs to 21 and deployed static files to nine. MCP code remains outside Pages. No remote MCP endpoint or service execution.
+
 ## 0.4.0 — 2026-12-09 (proposed Knowledge Intelligence)
 
 - Add deterministic ranked retrieval across services, concepts, agents, domains, direct relations and selected document lines.
