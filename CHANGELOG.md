@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 — 2026-12-09 (proposed Contextual Intelligence)
+
+- Add six explicitly selected illustrative work events, a strict context schema and versioned editorial recommendation policies.
+- Rank public registered services, concepts and agent roles with exact edge evidence and policy signals; exclude candidate/proposed data and retain human review requirements.
+- Reuse the fixed reasoning engine for bounded applicability previews. No monitoring, automatic actions or learned policy updates.
+- Add Context Explorer, JSON report download, two read-only MCP tools, 26 new unit tests, 16-case regression and both-mode browser checks. Preserve prior graph and deployment guard.
+
 ## 0.7.0 — 2026-12-09 (proposed Collaborative Intelligence)
 
 - Add unsigned version-pinned reasoning exchange packets and an explicit portable JSON Schema.

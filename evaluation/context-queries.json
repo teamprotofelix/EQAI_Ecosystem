@@ -1,0 +1,18 @@
+{"schema_version":"1.0","description":"Curated regression expectations on the pinned public metadata; not a user study or accuracy benchmark.","cases":[
+{"id":"c01","context":{"schema_version":"1.0","event":"claim_review","focus_id":null},"status":"matched","first_service":"service:claimscheck"},
+{"id":"c02","context":{"schema_version":"1.0","event":"prior_art_search","focus_id":null},"status":"matched","first_service":"service:search-agent"},
+{"id":"c03","context":{"schema_version":"1.0","event":"evidence_check","focus_id":null},"status":"matched","first_service":"service:peq-rule-engine","agent":"agent:marie","rule":"technology_concept"},
+{"id":"c04","context":{"schema_version":"1.0","event":"quality_review","focus_id":null},"status":"matched","first_service":"service:quality","agent":"agent:quri","rule":"agent_domain"},
+{"id":"c05","context":{"schema_version":"1.0","event":"learning_session","focus_id":null},"status":"matched","first_service":"service:examination-quality-future"},
+{"id":"c06","context":{"schema_version":"1.0","event":"research_exploration","focus_id":null},"status":"matched","first_service":"service:ai-spacetime-lab"},
+{"id":"c07","context":{"schema_version":"1.0","event":"claim_review","focus_id":"service:claims"},"status":"matched","contains_service":"service:claims"},
+{"id":"c08","context":{"schema_version":"1.0","event":"claim_review","focus_id":"concept:prior-art-search"},"status":"matched","contains_service":"service:search-agent","contains_concept":"concept:prior-art-search"},
+{"id":"c09","context":{"schema_version":"1.0","event":"evidence_check","focus_id":"service:marie-control"},"status":"matched","contains_service":"service:marie-control","rule":"technology_concept"},
+{"id":"c10","context":{"schema_version":"1.0","event":"learning_session","focus_id":"service:teamprotofelix"},"status":"matched","contains_service":"service:teamprotofelix"},
+{"id":"c11","context":{"schema_version":"1.0","event":"quality_review","focus_id":"concept:hitl"},"status":"matched","contains_concept":"concept:hitl"},
+{"id":"c12","context":{"schema_version":"1.0","event":"research_exploration","focus_id":"concept:symbolic-reasoning"},"status":"matched","contains_concept":"concept:symbolic-reasoning"},
+{"id":"c13","context":{"schema_version":"1.0","event":"evidence_check","focus_id":"service:logos-01"},"status":"invalid","reason":"focus_unavailable"},
+{"id":"c14","context":{"schema_version":"1.0","event":"claim_review","focus_id":"service:absent"},"status":"invalid","reason":"focus_unavailable"},
+{"id":"c15","context":{"schema_version":"1.0","event":"evidence_check","focus_id":null,"case_id":"synthetic-not-allowed"},"status":"invalid","reason":"invalid_context"},
+{"id":"c16","context":{"schema_version":"1.0","event":"execute_service","focus_id":null},"status":"invalid","reason":"invalid_context"}
+]}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EQAI illustrative work context 1.0",
+  "description": "Explicitly selected public-metadata scenario only. No case identifiers, personal records, timestamps, commands or user-defined rules. Runtime also checks the selected focus against the current noncandidate graph.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event", "focus_id"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "event": {"enum": ["claim_review", "prior_art_search", "evidence_check", "quality_review", "learning_session", "research_exploration"]},
+    "focus_id": {"anyOf": [{"type": "null"}, {"type": "string", "maxLength": 160, "pattern": "^(service|concept):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"}]}
+  }
+}
