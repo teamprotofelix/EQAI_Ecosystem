@@ -66,6 +66,8 @@ jobs:
           node --check explorer/context-ui.mjs
           node --check explorer/adaptive.mjs
           node --check explorer/adaptive-ui.mjs
+          node --check explorer/ambient.mjs
+          node --check explorer/ambient-ui.mjs
           node --test tests/*.test.mjs
       - name: Build isolated review snapshot
         run: python scripts/build_explorer.py --output "$RUNNER_TEMP/eqai-explorer"
@@ -145,6 +147,17 @@ jobs:
               python scripts/smoke_adaptive.py --site "$site" --browser "$(command -v google-chrome)"
             else
               python scripts/smoke_adaptive.py --site "$site"
+            fi
+          done
+      - name: Ambient integration, receipt replay, schema and browser checks (both snapshots)
+        run: |
+          for site in "$RUNNER_TEMP/eqai-explorer" "$RUNNER_TEMP/eqai-pages"; do
+            node scripts/evaluate_ambient.mjs "$site"
+            python scripts/validate_ambient_schema.py "$site"
+            if command -v google-chrome >/dev/null 2>&1; then
+              python scripts/smoke_ambient.py --site "$site" --browser "$(command -v google-chrome)"
+            else
+              python scripts/smoke_ambient.py --site "$site"
             fi
           done
       - name: Upload validated Pages artifact
