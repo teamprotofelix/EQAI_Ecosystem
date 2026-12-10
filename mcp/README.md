@@ -1,4 +1,4 @@
-# EQAI Connected Intelligence — local MCP v0.8.0
+# EQAI Connected Intelligence — local MCP v0.9.0
 
 A dependency-free Node.js 22+ **local, read-only stdio** MCP prototype. Implements the handshake-era `2025-11-25` lifecycle, JSON-RPC 2.0 single-line stdio, `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call`. It is not an HTTP or remote MCP endpoint, does not implement the 2026-07-28 stateless protocol, and is not yet certified with third-party clients. See [MCP 2025-11-25 specification](https://modelcontextprotocol.io/specification/2025-11-25).
 
@@ -46,6 +46,8 @@ The paths above are examples; replace with the actual checkout. No API key is re
 | `compare_exchanges` | `left_json`, `right_json` (each max 16 KiB); agreement/discrepancy/incomparable/unverified |
 | `list_context_options` | Six fixed editorial work-event profiles, no arguments; not observed events |
 | `recommend_context` | Required `event`, optional registered noncandidate `focus_id`; pinned recommendations and rule previews, no monitoring or approval |
+| `get_adaptive_options` | Empty pinned feedback dataset, events and bounds; no arguments |
+| `analyze_feedback` | `feedback_json` UTF-8 string up to 16 KiB; deterministic disjoint-split comparison, never policy activation |
 
 Every successful result includes the pinned ecosystem version, snapshot SHA-256, portal commit and scope. `structuredContent` and JSON text carry the same response. Invalid arguments, unknown tools, tasks and unsupported methods are rejected; no write/execute/fetch tool is registered. No arbitrary file path can be read via a tool. Request line size is capped at 64 KiB; snapshot size is capped at 4 MiB. Candidate nodes and proposed relations are omitted by default, but public source documents can mention them. This is not access control.
 
@@ -58,3 +60,7 @@ Only run this process over an independently approved public artifact from a trus
 ## Context recommendation (v0.8)
 
 Call `list_context_options`, then `recommend_context` with e.g. `{"event":"evidence_check","focus_id":"service:marie-control"}` (omit `focus_id` for no focus). Exactly six events are allowed, and no free-form case information is accepted. The response contains the same bounded report as the browser. Existing ten tools retain their contracts. All twelve tools are read-only. See [context contract](../standards/work-context.md). The service list is not an authorization or a live health check.
+
+## Adaptive evaluation (v0.9)
+
+Get a snapshot-bound empty batch with `get_adaptive_options`. Populate at most 24 preference pairs as specified in [feedback contract](../standards/feedback.md); use distinct event/focus combinations across both splits. Pass compact JSON to `analyze_feedback.feedback_json`. It validates against the active baseline, fits only the training pairs, and compares the baseline and bounded proposal on holdout pairs. Results are self-asserted feedback, not authenticated or statistically representative. All fourteen tools are read-only; no MCP approval, policy application or feedback persistence is available.

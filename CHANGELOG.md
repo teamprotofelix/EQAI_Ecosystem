@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0 — 2026-12-10 (proposed Adaptive Intelligence)
+
+- Add version-bound preference pairs, disjoint training/holdout context groups, bounded per-event service score offsets and regression gating.
+- Add Adaptive Explorer, local feedback import/export, detailed comparison and unauthenticated review-note export. No policy activation or data persistence.
+- Add two read-only MCP tools (14 total), 27 unit tests, feedback schema checks, eight synthetic regression cases per snapshot and browser smoke.
+- Preserve active context policy and graph topology, expand reviewed public input list to 37 and deployed artifact to 25 files.
+
 ## 0.8.0 — 2026-12-09 (proposed Contextual Intelligence)
 
 - Add six explicitly selected illustrative work events, a strict context schema and versioned editorial recommendation policies.
