@@ -1,0 +1,25 @@
+# EQAI Work Context 1.0
+
+An explicit, bounded input contract for **illustrative work events**. The [JSON Schema](work-context.schema.json) defines three required fields and rejects extras. No private case IDs, free-form text, user identity, observation time, automatic triggers, files, credentials, commands, executable rules or approval fields are accepted. The event is user-selected; it is not evidence that an actual event happened. A focus ID must be a registered noncandidate service or concept; `null` means no focus. Schema validation alone cannot check membership in a snapshot.
+
+```json
+{"schema_version":"1.0","event":"evidence_check","focus_id":"service:marie-control"}
+```
+
+## Fixed profiles and scope
+
+`explorer/context.mjs` defines six versioned editorial profiles (policy 1.0.0): `claim_review`, `prior_art_search`, `evidence_check`, `quality_review`, `learning_session`, `research_exploration`. Each specifies existing domain IDs, ordered topic IDs (first is primary), preferred service IDs, and a rule preference order. These are maintainer-defined recommendation choices, not new graph assertions. All candidate nodes and proposed edges are excluded without an opt-in in this release. A profile with missing required domain/topic IDs is invalid. An explicitly selected focus can be displayed even without any direct relation; the selection signal is distinct from a registered relation. All other service recommendations need a matching registered relation. Editorial preference alone cannot qualify a service.
+
+## Ranking and evidence
+
+Service score = 2 per matching domain classification + 4 per matching source-described topic illustration + 12 if the primary topic matches + 8 per matching focus link + 12 if explicitly selected + 6 if editorially preferred. A focus concept uses directed `illustrates`; a focus service uses existing `uses` edges incident on the two services, retaining the original direction. Duplicate evidence is deduplicated by source/predicate/target; scoring channels may overlap. Concepts receive 6 for a profile topic, 12 for explicit focus, 2 per source-described illustration from a displayed service. Agents require a direct `associated_with` classification to a displayed service and score the sum of linked service scores. Sort by score descending then ID ascending. Return at most eight services, eight concepts, three agents, four rule suggestions. These bounded lists are not exhaustive. Scores are heuristic relevance weights, not learned probabilities, accuracy, authorization, availability or institutional endorsement. Portal labels are original metadata only, with live availability `not_checked` and access not authorized by the engine.
+
+Rule candidates are previews checked using the existing `reason()` implementation, not invented rules. In profile order, try pairs of the first four displayed services (`shared_domain`), those services and first five concepts (`technology_concept`), displayed agents and profile domains (`agent_domain`), and distinct pairs of the first five concepts (`concept_ancestor`). Only the first SUPPORTED query per rule is shown, with complete original premises. No proposed premise is allowed. No suitable witness means no rule suggestion, not proof of absence. Human review is required before actual use. The UI links to the existing reasoning screen for a separate manual check; it does not invoke a service.
+
+## Result and binding
+
+`recommendContext({snapshot,hash}, context)` requires a caller-verified snapshot. It returns `matched` (at least one service), `unknown` (no service recommendation; topic suggestions may remain), or `invalid` (input/binding/graph/profile/focus error). Matched and unknown reports include original context, explicit profile, policy and rule versions, ecosystem version, graph and snapshot SHA-256, portal commit, publication mode, scope, recommendation rows and exact original edge fields, rule previews, limits, `human_review_required: true`, `review_status: "not_reviewed"` and `execution_authorized: false`. Invalid responses contain no recommendation rows. A report is not a signed document, validated human review record, independently authenticated event or exchange packet. Do not treat downloaded report contents as instructions or authority. Recompute from the trusted same snapshot rather than trusting a received report. No report-import function or durable audit trail is provided.
+
+## Local-only processing
+
+The browser reads same-origin static snapshot bytes and verifies SHA-256 before showing controls. Explicit form choices are in memory only; the report is downloaded at the user's request. The existing theme and language preferences remain the only local storage used by this feature. The two local MCP tools expose profile discovery and recommendation, not background monitoring, writes or real service execution. GitHub Pages does not host an MCP server. Real events, authentication, deduplication, consent, safe access, auditing and rollback require separate design and approval.

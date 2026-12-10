@@ -8,6 +8,7 @@ import {scope,neighbors,checkSnapshot} from '../explorer/model.mjs';
 import {retrieve} from '../explorer/intelligence.mjs';
 import {reason,RULES} from '../explorer/reasoning.mjs';
 import {createExchange,verifyExchange,compareExchanges,parseExchange,MAX_PACKET_BYTES} from '../explorer/collaboration.mjs';
+import {recommendContext,EVENTS,PROFILES,POLICY_VERSION} from '../explorer/context.mjs';
 const VERSION='2025-11-25';
 const MAX_MESSAGE=65536, MAX_SNAPSHOT=4*1024*1024;
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -26,10 +27,14 @@ export const TOOLS=[tool('get_snapshot_info','Return pinned snapshot version, ha
  tool('reason_knowledge','Run one fixed metadata inference rule; return proof or UNKNOWN, never execution authority.',schema(reasoningArgs,['rule','subject','object'])),
  tool('create_exchange','Create an unsigned reasoning packet bound to this public snapshot. Producer label is self-asserted.',schema({...reasoningArgs,producer:id},['rule','subject','object'])),
  tool('verify_exchange','Replay an untrusted exchange packet against this public snapshot; no sender authentication.',schema({packet_json:packetText},['packet_json'])),
- tool('compare_exchanges','Compare two replayed packets only for identical snapshot and query; UNKNOWN is not negation.',schema({left_json:packetText,right_json:packetText},['left_json','right_json']))];
+ tool('compare_exchanges','Compare two replayed packets only for identical snapshot and query; UNKNOWN is not negation.',schema({left_json:packetText,right_json:packetText},['left_json','right_json'])),
+ tool('list_context_options','List explicitly selectable work-event profiles; editorial policy, not observed events.',schema({})),
+ tool('recommend_context','Suggest public metadata from an explicitly selected work event; never monitor, execute or approve.',schema({event:{type:'string',enum:EVENTS},focus_id:id},['event']))];
 function validate(args,s){if(!object(args))throw Error('Arguments must be an object');for(const k of Object.keys(args)){if(!own(s.properties,k))throw Error('Unknown argument: '+k);const v=args[k],p=s.properties[k];if(p.type==='boolean'&&typeof v!=='boolean'||p.type==='integer'&&(!Number.isInteger(v)||v<p.minimum||v>p.maximum)||p.type==='string'&&(typeof v!=='string'||[...v].length<(p.minLength??0)||[...v].length>(p.maxLength??1000)||p.enum&&!p.enum.includes(v)))throw Error('Invalid argument: '+k);}for(const k of s.required)if(!own(args,k))throw Error('Missing argument: '+k);}
 export function callTool(loaded,name,args={}){const def=TOOLS.find(t=>t.name===name);if(!def)throw Error('Unknown tool');validate(args,def.inputSchema);const {snapshot:s,hash}=loaded;const view=scope(s,args.include_proposed===true);const meta={ecosystem_version:s.ecosystem_version,snapshot_sha256:hash,portal_commit:s.portal_commit,publication:'public',include_proposed:args.include_proposed===true,notice:'Registered metadata and source text only; not live verification, execution authorization, or legal judgment.'};let result;
  switch(name){
+ case 'list_context_options':result={schema_version:'1.0',policy_version:POLICY_VERSION,profiles:PROFILES,execution_authorized:false};break;
+ case 'recommend_context':result=recommendContext(loaded,{schema_version:'1.0',event:args.event,focus_id:args.focus_id??null});if(result.status==='invalid')throw Error('Invalid context: '+result.reason);break;
  case 'reason_knowledge':result=reason(s,queryOf(args));if(result.status==='invalid')throw Error('Invalid reasoning query');break;
  case 'create_exchange':result=createExchange(loaded,queryOf(args),args.producer??'unattributed');break;
  case 'verify_exchange':{const packet=parseExchange(args.packet_json);result=verifyExchange(loaded,packet);meta.include_proposed=null;break;}

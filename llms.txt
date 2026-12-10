@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.7.0 Collaborative Intelligence release. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.8.0 Contextual Intelligence release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -65,3 +65,10 @@
 - [Collaboration UI](explorer/COLLABORATION.md): local file exchange and self-reported review download.
 - [MCP tools](mcp/README.md): ten local read-only tools, no approval or service execution.
 - [v0.7.0 release](releases/v0.7.0.md): scope and verification.
+
+## Contextual Intelligence
+- [Context contract](standards/work-context.md): explicit illustrative work events and bounded deterministic recommendations; not observed events or authorization.
+- [Work context schema](standards/work-context.schema.json): finite input contract, no private case data.
+- [Context Explorer](explorer/CONTEXT.md): recommendation, exact evidence and report export.
+- [Context evaluation](evaluation/context-queries.json): curated synthetic regression expectations.
+- [v0.8.0 release](releases/v0.8.0.md): scope and verification.

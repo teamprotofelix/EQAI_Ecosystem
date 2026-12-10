@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>EQAI · Contextual Intelligence</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="preferences.css"><link rel="stylesheet" href="reasoning.css"><link rel="stylesheet" href="context.css"><script type="module" src="preferences.mjs"></script><script type="module" src="context-ui.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="EQAI Ecosystem Explorer 홈"><span class="logo" aria-hidden="true">EQ<span>AI</span></span><span class="brand-text">ECOSYSTEM<span>EXPLORER</span></span></a><div class="top-actions"><div class="preferences" aria-label="화면 설정"><div class="segmented" role="group" aria-label="테마"><button type="button" data-theme-choice="light" aria-pressed="false" title="라이트 모드">☀ <span>Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="다크 모드">☾ <span>Dark</span></button><button type="button" data-theme-choice="system" aria-pressed="true" title="시스템 모드">◐ <span>System</span></button></div><div class="segmented language" role="group" aria-label="언어"><button type="button" lang="ko" data-lang-choice="ko" aria-pressed="true" title="한국어">KO</button><button type="button" lang="en" data-lang-choice="en" aria-pressed="false" title="English">EN</button><button type="button" lang="ja" data-lang-choice="ja" aria-pressed="false" title="日本語">日本語</button></div></div><span class="version" id="version">v—</span><a class="portal-link" href="https://eqai.moip.ai.kr/" target="_blank" rel="noopener noreferrer">서비스 허브 ↗</a></div></div></header>
+<main id="main" class="shell" data-i18n-raw>
+<a href="./" class="reasoning-back" data-msg="back">← 지식 지도</a>
+<section class="hero"><div class="eyebrow"><span class="dot"></span> CONTEXTUAL INTELLIGENCE / 01</div><h1 data-msg="title">업무 맥락 탐색</h1><p data-msg="intro">업무 이벤트를 선택하면 등록 지식과 관계를 기반으로 참고할 서비스를 제안합니다.</p></section>
+<div id="context-status" class="notice" role="status" data-msg="loading">스냅샷 검증 중…</div>
+<noscript><p class="notice">Enable JavaScript / JavaScript를 활성화하세요。</p></noscript>
+<section id="context-workspace" hidden>
+<p class="hint" data-msg="boundary">사용자가 명시한 가상 업무 유형만 처리합니다. 실제 사건 정보, 개인 정보, 업무 모니터링, 서비스 자동 실행은 사용하지 않습니다.</p>
+<div class="context-grid"><section class="panel context-controls"><div class="kicker">01 / CONTEXT</div><h2 data-msg="input">업무 상황 선택</h2>
+<label for="context-event" data-msg="event">업무 이벤트</label><select id="context-event"></select>
+<label for="context-focus" data-msg="focus">관심 서비스·개념 (선택)</label><select id="context-focus"></select>
+<button type="button" id="context-run" class="primary" data-msg="run">관련 지식 추천</button><button type="button" id="context-reset" data-msg="reset">초기화</button>
+<p class="hint" data-msg="policy">점수는 명시적인 추천 정책의 관련성 가중치입니다. 정확도, 가용성, 심사판정 또는 실행 허가가 아닙니다.</p>
+<div class="context-boundary"><strong data-msg="review">인간 검토 필요</strong><p data-msg="reviewnote">추천은 참고 후보입니다. 실제 이용 가능성과 권한을 사람이 확인해야 합니다. 자동 실행 기능은 없습니다.</p></div>
+</section><section class="panel context-results"><div class="kicker">02 / RECOMMENDATIONS</div><h2 data-msg="results">맥락 기반 추천</h2><div id="context-result" role="status"></div><button type="button" id="context-export" disabled data-msg="export">추천 보고서 JSON 다운로드</button></section></div>
+</section></main><footer class="footer"><span>EQAI ECOSYSTEM · KNOWLEDGE / INTELLIGENCE / HUMAN JUDGMENT</span><span>Contextual Intelligence · Read-only</span></footer></body></html>

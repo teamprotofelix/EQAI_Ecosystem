@@ -1,17 +1,17 @@
-# EQAI Ecosystem Explorer v0.7
+# EQAI Ecosystem Explorer v0.8
 
 서비스 이용 관문인 EQAI Portal과 분리된 읽기 전용 지식 탐색 UI. 실제 심사판정, 서비스 실행, 원격 MCP, API 연동, 운영 헬스체크는 제공하지 않는다. `source_described`는 포털 설명의 존재, `classification`은 설계 분류, `proposed`는 미확정 연계 제안을 의미한다.
 
 ## Public deployment (v0.3.1)
 
-[배포 설정과 롤백](../releases/v0.3.1.md). `--public`은 `publication.json`에 고정된 모든 공개 입력의 Git blob SHA-256과 정확히 일치해야 한다. 이 목록에는 15개 웹 자산, VERSION, 그래프, 3개 레지스트리/온톨로지 원본, 9개 문서가 포함된다. 해시는 콘텐츠 변경 탐지용이며 개인정보 자동 탐지나 서명은 아니다. 목록을 갱신하는 명령은 승인 자체가 아니며, 관리자가 PR의 공개 범위를 확인하고 병합한다. CI에서는 목록을 자동 갱신하지 않는다.
+[배포 설정과 롤백](../releases/v0.3.1.md). `--public`은 `publication.json`에 고정된 모든 공개 입력의 Git blob SHA-256과 정확히 일치해야 한다. 이 목록에는 19개 웹 자산, VERSION, 그래프, 3개 레지스트리/온톨로지 원본, 9개 문서가 포함된다. 해시는 콘텐츠 변경 탐지용이며 개인정보 자동 탐지나 서명은 아니다. 목록을 갱신하는 명령은 승인 자체가 아니며, 관리자가 PR의 공개 범위를 확인하고 병합한다. CI에서는 목록을 자동 갱신하지 않는다.
 
 ```sh
 python scripts/build_explorer.py --public --output .build/public
 python -m http.server 8080 --bind 127.0.0.1 --directory .build/public
 ```
 
-`main` push 또는 `main`에서 수동 실행 시 기존 CI와 공개 모드 스모크 테스트를 모두 통과한 17개 웹 파일만 GitHub Pages로 배포한다. PR에서는 배포하지 않는다. 제안/후보는 public JSON에도 포함되므로 비공개 자료를 절대 넣지 않는다. 도메인/HTTPS 설정은 Pages 설정에서 별도로 확인한다.
+`main` push 또는 `main`에서 수동 실행 시 기존 CI와 공개 모드 스모크 테스트를 모두 통과한 21개 웹 파일만 GitHub Pages로 배포한다. PR에서는 배포하지 않는다. 제안/후보는 public JSON에도 포함되므로 비공개 자료를 절대 넣지 않는다. 도메인/HTTPS 설정은 Pages 설정에서 별도로 확인한다.
 
 ## Review build
 
@@ -37,7 +37,7 @@ python -m http.server 8080 --bind 127.0.0.1 --directory .build/explorer
 
 ## Data boundary
 
-`scripts/build_explorer.py`가 정해진 15개 웹 자산과 필드 선택된 노드·관계·9개 문서로 `snapshot.json` 및 `manifest.json`을 생성한다. 원본 레포·스키마·워크플로·합성 사례 원문 JSON·임의 파일·서비스의 repository 필드는 복사하지 않는다. 문서의 내용 자체는 운영자가 검토해야 한다. 해시 일치는 전송/버전 혼입 검사이지 서명 또는 진위 보증이 아니다. 같은 서버에서 manifest와 payload를 함께 조작하는 공격을 막는 인증 장치가 아니다.
+`scripts/build_explorer.py`가 정해진 19개 웹 자산과 필드 선택된 노드·관계·9개 문서로 `snapshot.json` 및 `manifest.json`을 생성한다. 원본 레포·스키마·워크플로·합성 사례 원문 JSON·임의 파일·서비스의 repository 필드는 복사하지 않는다. 문서의 내용 자체는 운영자가 검토해야 한다. 해시 일치는 전송/버전 혼입 검사이지 서명 또는 진위 보증이 아니다. 같은 서버에서 manifest와 payload를 함께 조작하는 공격을 막는 인증 장치가 아니다.
 
 브라우저는 같은 출처의 정적 JSON만 불러오며 CDN, 추적 스크립트, API 키, 외부 실행 요청이 없다. 등록된 HTTPS 링크는 사용자가 직접 클릭하는 경우에만 열린다. 자격증명 포함 URL을 차단한다. 이 사이트는 접근 제어를 구현하지 않으므로 **검토용 빌드를 공개 배포하지 않는다**. 공개 모드는 별도의 해시 정책 및 관리자 PR 승인으로만 배포한다. 특히 후보 데이터는 JSON에 포함되어 있어 UI에서 숨기는 것만으로 비공개가 되지 않는다.
 
@@ -72,3 +72,7 @@ node scripts/evaluate_search.mjs .build/explorer/snapshot.json
 ## Collaborative Intelligence / v0.7
 
 [지식 협력 화면](COLLABORATION.md)에서 교환 패킷의 원본 증명을 재현하고 비교하며 검증된 패킷의 로컬 검토 기록을 다운로드한다. [교환 계약](../standards/reasoning-exchange.md)과 JSON Schema를 참고한다. MCP는 기존 6개 조회 도구와 4개 신규 추론·교환 도구를 제공한다. 파일 데이터는 브라우저에만 남고, 공유 저장·실제 에이전트 통신·실행 권한은 제공하지 않는다.
+
+## Contextual Intelligence / v0.8
+
+[업무 맥락 탐색](CONTEXT.md)에서 명시적 업무 이벤트에 따른 추천과 원본 관계, 정책 신호, 기존 추론 규칙 적용 가능성을 확인한다. 모든 결과는 검토 전 상태이며 실행 권한을 부여하지 않는다. 19개 웹 자산과 두 JSON 생성물만 배포하고 공개 입력 33개 해시를 고정한다. 외부 이벤트 수집·서비스 자동 호출은 포함하지 않는다.

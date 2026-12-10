@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.7.0 — Collaborative Intelligence | 2026-12-09 | PR proposal**
+**v0.8.0 — Contextual Intelligence | 2026-12-09 | PR proposal**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -45,6 +45,12 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [AGENTS.md](AGENTS.md) | AI 개발 에이전트 지침 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
+
+## v0.8.0 Contextual Intelligence
+
+업무 맥락 화면에서 6개 가상 업무 이벤트와 선택적인 등록 서비스·개념을 지정해 관련 서비스, 지식 개념, 에이전트 역할 및 적용 가능한 추론 규칙을 추천한다. 명시적인 정책 점수와 원본 등록 관계를 구분하며, 후보 및 제안 관계는 제외한다. 규칙 후보는 기존 추론 엔진으로 재현 가능한 경우에만 표시한다. 추천 결과는 버전·스냅샷 해시·정책·근거와 함께 JSON으로 내보낼 수 있다. 추천은 실제 서비스 실행, 가용성 또는 심사판정을 보증하지 않으며 인간 검토가 필요하다. 로컬 MCP에 `list_context_options`, `recommend_context`를 추가해 총 12개의 읽기 전용 도구를 제공한다. 실제 사건 정보, 이벤트 감시, 원격 서비스 실행 및 자동 승인 기능은 제공하지 않는다.
+
+[Context Explorer](explorer/CONTEXT.md) · [맥락 계약](standards/work-context.md) · [v0.8.0 PR 안내](releases/v0.8.0.md)
 
 ## v0.7.0 Collaborative Intelligence
 
