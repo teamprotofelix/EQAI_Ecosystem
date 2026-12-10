@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.8.0 — Contextual Intelligence | 2026-12-09 | PR proposal**
+**v0.9.0 — Adaptive Intelligence | 2026-12-10 | PR proposal**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -45,6 +45,12 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [AGENTS.md](AGENTS.md) | AI 개발 에이전트 지침 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
+
+## v0.9.0 Adaptive Intelligence
+
+적응 지능 화면에서 두 추천 서비스 중 더 적합한 서비스를 명시적으로 선택하여 비교 피드백을 만든다. 업무 이벤트·관심 대상 조합을 학습용과 검증용으로 분리하고, 학습 데이터에만 기반하여 최대 ±4점의 서비스별·이벤트별 순위 보정 후보를 생성한다. 검증용 비교에서 개선이 있고 퇴행이 없을 때만 검토 후보가 된다. 실제 추천 정책은 변경되지 않으며, 기존 후보 범위와 근거는 그대로 유지한다. 피드백·분석·미인증 검토 의견을 로컬 JSON으로 저장할 수 있다. 합성 예제는 실제 평가가 아니며 정책 PR 요청 의견을 생성할 수 없다. 로컬 MCP에 두 읽기 전용 분석 도구를 추가한다. 실제 심사자료, 개인정보, 자동 수집, 승인·정책 적용 및 외부 학습은 제공하지 않는다.
+
+[Adaptive Explorer](explorer/ADAPTIVE.md) · [피드백 계약](standards/feedback.md) · [v0.9.0 PR 안내](releases/v0.9.0.md)
 
 ## v0.8.0 Contextual Intelligence
 

@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.8.0 Contextual Intelligence release. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.9.0 Adaptive Intelligence release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -72,3 +72,8 @@
 - [Context Explorer](explorer/CONTEXT.md): recommendation, exact evidence and report export.
 - [Context evaluation](evaluation/context-queries.json): curated synthetic regression expectations.
 - [v0.8.0 release](releases/v0.8.0.md): scope and verification.
+
+## Adaptive Intelligence
+- [Feedback contract](standards/feedback.md): strict snapshot binding, disjoint splits, bounded candidate re-ranking and review gate.
+- [Adaptive Explorer](explorer/ADAPTIVE.md): local evaluation and unauthenticated notes, no activation.
+- [v0.9.0 release](releases/v0.9.0.md): scope and verification.

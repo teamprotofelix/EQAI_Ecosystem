@@ -1,0 +1,10 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"EQAI context preference feedback 1.0",
+  "type":"object","additionalProperties":false,"required":["schema_version","origin","kind","binding","pairs"],
+  "properties":{
+    "schema_version":{"const":"1.0"},"origin":{"enum":["user_selected","synthetic"]},"kind":{"const":"eqai_context_feedback"},
+    "binding":{"type":"object","additionalProperties":false,"required":["ecosystem_version","graph_sha256","snapshot_sha256","portal_commit","publication","policy_version"],"properties":{"ecosystem_version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+$"},"graph_sha256":{"$ref":"#/$defs/hash"},"snapshot_sha256":{"$ref":"#/$defs/hash"},"portal_commit":{"type":"string","pattern":"^[a-f0-9]{40}$"},"publication":{"enum":["public","review_required"]},"policy_version":{"const":"1.0.0"}}},
+    "pairs":{"type":"array","maxItems":24,"items":{"type":"object","additionalProperties":false,"required":["context","preferred_id","other_id","split"],"properties":{"context":{"type":"object","additionalProperties":false,"required":["schema_version","event","focus_id"],"properties":{"schema_version":{"const":"1.0"},"event":{"enum":["claim_review","prior_art_search","evidence_check","quality_review","learning_session","research_exploration"]},"focus_id":{"anyOf":[{"type":"null"},{"type":"string","maxLength":160,"pattern":"^(service|concept):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"}]} }},"preferred_id":{"$ref":"#/$defs/service"},"other_id":{"$ref":"#/$defs/service"},"split":{"enum":["train","holdout"]}}}}
+  },"$defs":{"hash":{"type":"string","pattern":"^[a-f0-9]{64}$"},"service":{"type":"string","maxLength":160,"pattern":"^service:[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"}}
+}

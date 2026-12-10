@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>EQAI · Adaptive Intelligence</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="preferences.css"><link rel="stylesheet" href="reasoning.css"><link rel="stylesheet" href="context.css"><link rel="stylesheet" href="adaptive.css"><script type="module" src="preferences.mjs"></script><script type="module" src="adaptive-ui.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="EQAI Ecosystem Explorer 홈"><span class="logo" aria-hidden="true">EQ<span>AI</span></span><span class="brand-text">ECOSYSTEM<span>EXPLORER</span></span></a><div class="top-actions"><div class="preferences" aria-label="화면 설정"><div class="segmented" role="group" aria-label="테마"><button type="button" data-theme-choice="light" aria-pressed="false" title="라이트 모드">☀ <span>Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="다크 모드">☾ <span>Dark</span></button><button type="button" data-theme-choice="system" aria-pressed="true" title="시스템 모드">◐ <span>System</span></button></div><div class="segmented language" role="group" aria-label="언어"><button type="button" lang="ko" data-lang-choice="ko" aria-pressed="true" title="한국어">KO</button><button type="button" lang="en" data-lang-choice="en" aria-pressed="false" title="English">EN</button><button type="button" lang="ja" data-lang-choice="ja" aria-pressed="false" title="日本語">日本語</button></div></div><span class="version" id="version">v—</span><a class="portal-link" href="https://eqai.moip.ai.kr/" target="_blank" rel="noopener noreferrer">서비스 허브 ↗</a></div></div></header>
+<main id="main" class="shell" data-i18n-raw>
+<a href="./" class="reasoning-back" data-msg="back">← 지식 지도</a>
+<section class="hero"><div class="eyebrow"><span class="dot"></span> ADAPTIVE INTELLIGENCE / 01</div><h1 data-msg="title">피드백 기반 정책 개선</h1><p data-msg="intro">추천 순위를 평가하고 개선 후보를 비교합니다. 운영 정책은 변경되지 않습니다.</p></section>
+<div id="adaptive-status" class="notice" role="status" data-msg="loading">스냅샷 검증 중…</div>
+<noscript><p>Enable JavaScript / JavaScript를 활성화하세요。</p></noscript>
+<section id="adaptive-workspace" hidden>
+<p class="hint" data-msg="boundary">가상 업무 선택과 서비스 ID만 사용합니다. 실제 사건, 개인 정보, 사용자 신원 및 자동 실행은 수집하거나 제공하지 않습니다.</p>
+<div class="context-grid"><section class="panel context-controls"><h2 data-msg="feedback">피드백 기록</h2>
+<label for="adaptive-event" data-msg="event">업무 이벤트</label><select id="adaptive-event"></select>
+<label for="adaptive-focus" data-msg="focus">관심 대상 (선택)</label><select id="adaptive-focus"></select>
+<label for="adaptive-preferred" data-msg="preferred">더 적합한 서비스</label><select id="adaptive-preferred"></select>
+<label for="adaptive-other" data-msg="other">비교 대상 서비스</label><select id="adaptive-other"></select>
+<label for="adaptive-split" data-msg="split">데이터 분리</label><select id="adaptive-split"><option value="train" data-msg="train">학습용</option><option value="holdout" data-msg="holdout">검증용</option></select>
+<button type="button" id="adaptive-add" class="primary" data-msg="add">비교 피드백 추가</button><button type="button" id="adaptive-demo" data-msg="demo">합성 예제 불러오기</button><button type="button" id="adaptive-clear" data-msg="clear">전체 초기화</button>
+<p class="hint" data-msg="guidance">동일한 업무 이벤트·관심 대상은 한 번만 평가합니다. 학습용과 검증용은 분리하며 각각 최소 2건이 필요합니다.</p>
+<label for="adaptive-file" data-msg="import">피드백 JSON 가져오기 (16 KiB 이하)</label><input id="adaptive-file" type="file" accept=".json,application/json">
+<button id="adaptive-export" type="button" data-msg="export">피드백 JSON 저장</button><p id="adaptive-message" role="status" class="hint"></p>
+</section><section class="panel context-results"><h2 data-msg="dataset">피드백 데이터</h2><p id="adaptive-count" class="hint"></p><div id="adaptive-pairs"></div><button id="adaptive-run" type="button" class="primary" data-msg="run">개선 후보 분석</button><h2 data-msg="comparison">기존·개선 정책 비교</h2><div id="adaptive-result" role="status"></div><button id="adaptive-report" type="button" disabled data-msg="report">분석 보고서 JSON 저장</button>
+<label for="adaptive-decision" data-msg="review">인간 검토 의견 (미인증)</label><select id="adaptive-decision" disabled><option value="" data-msg="none">선택 안 함</option><option value="request_policy_pr" data-msg="request_policy_pr">정책 변경 PR 검토 요청</option><option value="request_more_evidence" data-msg="request_more_evidence">추가 근거 요청</option><option value="reject_proposal" data-msg="reject_proposal">개선안 거부</option></select><button id="adaptive-review" type="button" disabled data-msg="save_review">검토 의견 JSON 저장</button><p class="hint" data-msg="noapproval">검토 의견은 정식 승인이나 정책 활성화가 아닙니다. 별도 PR 및 독립 평가가 필요합니다.</p>
+</section></div></section></main><footer class="footer"><span>EQAI ECOSYSTEM · KNOWLEDGE / INTELLIGENCE / HUMAN JUDGMENT</span><span>Adaptive Intelligence · Read-only</span></footer></body></html>
