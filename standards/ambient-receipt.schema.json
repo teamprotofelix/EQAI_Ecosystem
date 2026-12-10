@@ -1,0 +1,515 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EQAI Ambient receipt and review envelope 1.0",
+  "description": "Shape only. Recompute using replayAmbient for semantic validity; no signature or authorization.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/receipt"
+    },
+    {
+      "$ref": "#/$defs/review"
+    }
+  ],
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "service": {
+      "type": "string",
+      "maxLength": 160,
+      "pattern": "^service:[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "feedback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "origin",
+        "kind",
+        "binding",
+        "pairs"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "origin": {
+          "enum": [
+            "user_selected",
+            "synthetic"
+          ]
+        },
+        "kind": {
+          "const": "eqai_context_feedback"
+        },
+        "binding": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ecosystem_version",
+            "graph_sha256",
+            "snapshot_sha256",
+            "portal_commit",
+            "publication",
+            "policy_version"
+          ],
+          "properties": {
+            "ecosystem_version": {
+              "type": "string",
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+            },
+            "graph_sha256": {
+              "$ref": "#/$defs/hash"
+            },
+            "snapshot_sha256": {
+              "$ref": "#/$defs/hash"
+            },
+            "portal_commit": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{40}$"
+            },
+            "publication": {
+              "enum": [
+                "public",
+                "review_required"
+              ]
+            },
+            "policy_version": {
+              "const": "1.0.0"
+            }
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "context",
+              "preferred_id",
+              "other_id",
+              "split"
+            ],
+            "properties": {
+              "context": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "schema_version",
+                  "event",
+                  "focus_id"
+                ],
+                "properties": {
+                  "schema_version": {
+                    "const": "1.0"
+                  },
+                  "event": {
+                    "enum": [
+                      "claim_review",
+                      "prior_art_search",
+                      "evidence_check",
+                      "quality_review",
+                      "learning_session",
+                      "research_exploration"
+                    ]
+                  },
+                  "focus_id": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "string",
+                        "maxLength": 160,
+                        "pattern": "^(service|concept):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+                      }
+                    ]
+                  }
+                }
+              },
+              "preferred_id": {
+                "$ref": "#/$defs/service"
+              },
+              "other_id": {
+                "$ref": "#/$defs/service"
+              },
+              "split": {
+                "enum": [
+                  "train",
+                  "holdout"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "event",
+        "focus_id"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "event": {
+          "enum": [
+            "claim_review",
+            "prior_art_search",
+            "evidence_check",
+            "quality_review",
+            "learning_session",
+            "research_exploration"
+          ]
+        },
+        "focus_id": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^(service|concept):[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+            }
+          ]
+        }
+      }
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ecosystem_version",
+        "graph_sha256",
+        "snapshot_sha256",
+        "portal_commit",
+        "publication",
+        "policy_version",
+        "ambient_version",
+        "search_version",
+        "rule_version",
+        "exchange_version",
+        "adaptive_version"
+      ],
+      "properties": {
+        "ecosystem_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "graph_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "snapshot_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "portal_commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40}$"
+        },
+        "publication": {
+          "enum": [
+            "public",
+            "review_required"
+          ]
+        },
+        "policy_version": {
+          "const": "1.0.0"
+        },
+        "ambient_version": {
+          "const": "1.0.0"
+        },
+        "search_version": {
+          "const": "1.0"
+        },
+        "rule_version": {
+          "const": "1.0.0"
+        },
+        "exchange_version": {
+          "const": "1.0"
+        },
+        "adaptive_version": {
+          "const": "1.0.0"
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "binding",
+        "input",
+        "status",
+        "scope",
+        "stages",
+        "human_review_required",
+        "review_status",
+        "execution_authorized",
+        "approval_granted",
+        "policy_changed"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "kind": {
+          "const": "eqai_ambient_receipt"
+        },
+        "binding": {
+          "$ref": "#/$defs/binding"
+        },
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context",
+            "feedback"
+          ],
+          "properties": {
+            "context": {
+              "$ref": "#/$defs/context"
+            },
+            "feedback": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/feedback"
+                }
+              ]
+            }
+          }
+        },
+        "status": {
+          "enum": [
+            "matched",
+            "unknown"
+          ]
+        },
+        "scope": {
+          "const": "registered_metadata_only"
+        },
+        "stages": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "context",
+            "evidence",
+            "proof",
+            "adaptation"
+          ],
+          "properties": {
+            "context": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "status",
+                "policy_version",
+                "services",
+                "concepts",
+                "agents",
+                "edges"
+              ],
+              "properties": {
+                "status": {
+                  "enum": [
+                    "matched",
+                    "unknown"
+                  ]
+                },
+                "policy_version": {
+                  "const": "1.0.0"
+                },
+                "services": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "score",
+                      "evidence"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "score": {
+                        "type": "number"
+                      },
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "concepts": {
+                  "type": "array",
+                  "maxItems": 8,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "score",
+                      "evidence"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "score": {
+                        "type": "number"
+                      },
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "agents": {
+                  "type": "array",
+                  "maxItems": 3,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "score",
+                      "evidence"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "score": {
+                        "type": "number"
+                      },
+                      "evidence": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 0
+                        }
+                      }
+                    }
+                  }
+                },
+                "edges": {
+                  "type": "array",
+                  "maxItems": 2000,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "source",
+                      "target",
+                      "predicate",
+                      "verification",
+                      "description",
+                      "reference"
+                    ],
+                    "properties": {
+                      "verification": {
+                        "enum": [
+                          "classification",
+                          "source_described"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "evidence": {
+              "type": "object"
+            },
+            "proof": {
+              "type": "object"
+            },
+            "adaptation": {
+              "type": "object"
+            }
+          }
+        },
+        "human_review_required": {
+          "const": true
+        },
+        "review_status": {
+          "const": "not_reviewed"
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "approval_granted": {
+          "const": false
+        },
+        "policy_changed": {
+          "const": false
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "kind",
+        "decision",
+        "reviewer_authenticated",
+        "review_status",
+        "execution_authorized",
+        "approval_granted",
+        "policy_changed",
+        "receipt"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.0"
+        },
+        "kind": {
+          "const": "eqai_ambient_review"
+        },
+        "decision": {
+          "enum": [
+            "acknowledge_metadata",
+            "request_more_evidence",
+            "reject_suggestion"
+          ]
+        },
+        "reviewer_authenticated": {
+          "const": false
+        },
+        "review_status": {
+          "const": "local_self_reported"
+        },
+        "execution_authorized": {
+          "const": false
+        },
+        "approval_granted": {
+          "const": false
+        },
+        "policy_changed": {
+          "const": false
+        },
+        "receipt": {
+          "$ref": "#/$defs/receipt"
+        }
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# EQAI Connected Intelligence — local MCP v0.9.0
+# EQAI Connected Intelligence — local MCP v1.0.0
 
 A dependency-free Node.js 22+ **local, read-only stdio** MCP prototype. Implements the handshake-era `2025-11-25` lifecycle, JSON-RPC 2.0 single-line stdio, `initialize`, `notifications/initialized`, `ping`, `tools/list`, and `tools/call`. It is not an HTTP or remote MCP endpoint, does not implement the 2026-07-28 stateless protocol, and is not yet certified with third-party clients. See [MCP 2025-11-25 specification](https://modelcontextprotocol.io/specification/2025-11-25).
 
@@ -48,6 +48,8 @@ The paths above are examples; replace with the actual checkout. No API key is re
 | `recommend_context` | Required `event`, optional registered noncandidate `focus_id`; pinned recommendations and rule previews, no monitoring or approval |
 | `get_adaptive_options` | Empty pinned feedback dataset, events and bounds; no arguments |
 | `analyze_feedback` | `feedback_json` UTF-8 string up to 16 KiB; deterministic disjoint-split comparison, never policy activation |
+| `run_ambient` | Required `event`, optional `focus_id` and `feedback_json` (16 KiB); integrated metadata receipt, no execution |
+| `replay_ambient` | `receipt_json` (24 KiB); compare the complete record against a deterministic replay |
 
 Every successful result includes the pinned ecosystem version, snapshot SHA-256, portal commit and scope. `structuredContent` and JSON text carry the same response. Invalid arguments, unknown tools, tasks and unsupported methods are rejected; no write/execute/fetch tool is registered. No arbitrary file path can be read via a tool. Request line size is capped at 64 KiB; snapshot size is capped at 4 MiB. Candidate nodes and proposed relations are omitted by default, but public source documents can mention them. This is not access control.
 
@@ -63,4 +65,8 @@ Call `list_context_options`, then `recommend_context` with e.g. `{"event":"evide
 
 ## Adaptive evaluation (v0.9)
 
-Get a snapshot-bound empty batch with `get_adaptive_options`. Populate at most 24 preference pairs as specified in [feedback contract](../standards/feedback.md); use distinct event/focus combinations across both splits. Pass compact JSON to `analyze_feedback.feedback_json`. It validates against the active baseline, fits only the training pairs, and compares the baseline and bounded proposal on holdout pairs. Results are self-asserted feedback, not authenticated or statistically representative. All fourteen tools are read-only; no MCP approval, policy application or feedback persistence is available.
+Get a snapshot-bound empty batch with `get_adaptive_options`. Populate at most 24 preference pairs as specified in [feedback contract](../standards/feedback.md); use distinct event/focus combinations across both splits. Pass compact JSON to `analyze_feedback.feedback_json`. It validates against the active baseline, fits only the training pairs, and compares the baseline and bounded proposal on holdout pairs. Results are self-asserted feedback, not authenticated or statistically representative. All sixteen tools are read-only; no MCP approval, policy application or feedback persistence is available.
+
+## Ambient integration (v1.0)
+
+Call `run_ambient` with `{"event":"evidence_check"}`. Optionally pass a valid focus and compact snapshot-bound feedback JSON from `get_adaptive_options`. The original recommendation remains unchanged. Pass `structuredContent.result` serialized as compact JSON to `replay_ambient.receipt_json` in another client pinned to the identical public snapshot. `verified` means exact deterministic replay, not sender identity, independent consensus, service availability or approval. The receipt size is limited to 24 KiB, feedback to 16 KiB, and the MCP wire request to 64 KiB including escaping. An oversize record fails closed. All sixteen tools remain read-only. Human review notes are local UI downloads; no autonomous monitoring, execution, persistent logging or approval endpoint is provided. See [Ambient receipt](../standards/ambient-receipt.md).

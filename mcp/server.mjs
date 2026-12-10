@@ -10,6 +10,7 @@ import {reason,RULES} from '../explorer/reasoning.mjs';
 import {createExchange,verifyExchange,compareExchanges,parseExchange,MAX_PACKET_BYTES} from '../explorer/collaboration.mjs';
 import {recommendContext,EVENTS,PROFILES,POLICY_VERSION} from '../explorer/context.mjs';
 import {emptyFeedback,analyzeFeedback,parseFeedback,ADAPTIVE_VERSION,MAX_PAIRS,MAX_BYTES,MAX_DELTA} from '../explorer/adaptive.mjs';
+import {runAmbient,replayAmbient,parseAmbient,MAX_RECEIPT_BYTES} from '../explorer/ambient.mjs';
 const VERSION='2025-11-25';
 const MAX_MESSAGE=65536, MAX_SNAPSHOT=4*1024*1024;
 const digest=b=>createHash('sha256').update(b).digest('hex');
@@ -32,10 +33,14 @@ export const TOOLS=[tool('get_snapshot_info','Return pinned snapshot version, ha
  tool('list_context_options','List explicitly selectable work-event profiles; editorial policy, not observed events.',schema({})),
  tool('recommend_context','Suggest public metadata from an explicitly selected work event; never monitor, execute or approve.',schema({event:{type:'string',enum:EVENTS},focus_id:id},['event'])),
  tool('get_adaptive_options','Return an empty feedback dataset bound to the public snapshot and limits; no persistence.',schema({})),
- tool('analyze_feedback','Analyze explicit service preference pairs with disjoint training and holdout contexts. Never apply weights or approve a policy.',schema({feedback_json:{type:'string',minLength:1,maxLength:MAX_BYTES}},['feedback_json']))];
+ tool('analyze_feedback','Analyze explicit service preference pairs with disjoint training and holdout contexts. Never apply weights or approve a policy.',schema({feedback_json:{type:'string',minLength:1,maxLength:MAX_BYTES}},['feedback_json'])),
+ tool('run_ambient','Explicitly run the integrated public-metadata workflow. No monitoring, execution or policy activation.',schema({event:{type:'string',enum:EVENTS},focus_id:id,feedback_json:{type:'string',minLength:1,maxLength:MAX_BYTES}},['event'])),
+ tool('replay_ambient','Recompute a receipt against the pinned snapshot; never authenticate or approve its sender.',schema({receipt_json:{type:'string',minLength:1,maxLength:MAX_RECEIPT_BYTES}},['receipt_json']))];
 function validate(args,s){if(!object(args))throw Error('Arguments must be an object');for(const k of Object.keys(args)){if(!own(s.properties,k))throw Error('Unknown argument: '+k);const v=args[k],p=s.properties[k];if(p.type==='boolean'&&typeof v!=='boolean'||p.type==='integer'&&(!Number.isInteger(v)||v<p.minimum||v>p.maximum)||p.type==='string'&&(typeof v!=='string'||[...v].length<(p.minLength??0)||[...v].length>(p.maxLength??1000)||p.enum&&!p.enum.includes(v)))throw Error('Invalid argument: '+k);}for(const k of s.required)if(!own(args,k))throw Error('Missing argument: '+k);}
 export function callTool(loaded,name,args={}){const def=TOOLS.find(t=>t.name===name);if(!def)throw Error('Unknown tool');validate(args,def.inputSchema);const {snapshot:s,hash}=loaded;const view=scope(s,args.include_proposed===true);const meta={ecosystem_version:s.ecosystem_version,snapshot_sha256:hash,portal_commit:s.portal_commit,publication:'public',include_proposed:args.include_proposed===true,notice:'Registered metadata and source text only; not live verification, execution authorization, or legal judgment.'};let result;
  switch(name){
+ case 'run_ambient':result=runAmbient(loaded,{context:{schema_version:'1.0',event:args.event,focus_id:args.focus_id??null},feedback:args.feedback_json===undefined?null:parseFeedback(args.feedback_json)});if(result.status==='invalid')throw Error('Invalid ambient input: '+result.reason);break;
+ case 'replay_ambient':result=replayAmbient(loaded,parseAmbient(args.receipt_json));break;
  case 'get_adaptive_options':result={adaptive_version:ADAPTIVE_VERSION,empty_dataset:emptyFeedback(loaded),events:EVENTS,max_pairs:MAX_PAIRS,max_bytes:MAX_BYTES,max_delta:MAX_DELTA,execution_authorized:false};break;
  case 'analyze_feedback':result=analyzeFeedback(loaded,parseFeedback(args.feedback_json));if(result.status==='invalid')throw Error('Invalid feedback: '+result.reason);break;
  case 'list_context_options':result={schema_version:'1.0',policy_version:POLICY_VERSION,profiles:PROFILES,execution_authorized:false};break;
