@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><title>EQAI · Ambient Workspace</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="preferences.css"><link rel="stylesheet" href="reasoning.css"><link rel="stylesheet" href="context.css"><link rel="stylesheet" href="ambient.css"><script type="module" src="preferences.mjs"></script><script type="module" src="ambient-ui.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 이동</a>
+<header class="top"><div class="top-inner"><a class="brand" href="./" aria-label="EQAI Ecosystem Explorer 홈"><span class="logo" aria-hidden="true">EQ<span>AI</span></span><span class="brand-text">ECOSYSTEM<span>EXPLORER</span></span></a><div class="top-actions"><div class="preferences" aria-label="화면 설정"><div class="segmented" role="group" aria-label="테마"><button type="button" data-theme-choice="light" aria-pressed="false" title="라이트 모드">☀ <span>Light</span></button><button type="button" data-theme-choice="dark" aria-pressed="false" title="다크 모드">☾ <span>Dark</span></button><button type="button" data-theme-choice="system" aria-pressed="true" title="시스템 모드">◐ <span>System</span></button></div><div class="segmented language" role="group" aria-label="언어"><button type="button" lang="ko" data-lang-choice="ko" aria-pressed="true" title="한국어">KO</button><button type="button" lang="en" data-lang-choice="en" aria-pressed="false" title="English">EN</button><button type="button" lang="ja" data-lang-choice="ja" aria-pressed="false" title="日本語">日本語</button></div></div><span class="version" id="version">v—</span><a class="portal-link" href="https://eqai.moip.ai.kr/" target="_blank" rel="noopener noreferrer">서비스 허브 ↗</a></div></div></header>
+<main id="main" class="shell" data-i18n-raw>
+<a href="./" class="reasoning-back" data-msg="back">← 지식 지도</a>
+<section class="hero"><div class="eyebrow"><span class="dot"></span> AMBIENT AI / 1.0</div><h1 data-msg="title">통합 업무 지원</h1><p data-msg="intro">업무 맥락에서 추천, 근거 검색, 증명, 재검증과 피드백 분석까지 연결합니다.</p></section>
+<div id="ambient-status" class="notice" role="status" data-msg="loading">스냅샷 검증 중…</div><noscript><p>Enable JavaScript / JavaScript를 활성화하세요。</p></noscript>
+<section id="ambient-workspace" hidden><p class="hint" data-msg="boundary">명시적 가상 업무 선택만 사용합니다. 실제 업무 감시·서비스 실행·정책 변경·공식 승인은 하지 않습니다.</p>
+<div class="context-grid"><section class="panel context-controls"><h2 data-msg="input">업무 설정</h2>
+<label for="ambient-event" data-msg="event">업무 이벤트</label><select id="ambient-event"></select>
+<label for="ambient-focus" data-msg="focus">관심 대상 (선택)</label><select id="ambient-focus"></select>
+<label for="ambient-feedback" data-msg="feedback">선택적 피드백 JSON (동일 스냅샷)</label><input id="ambient-feedback" type="file" accept=".json,application/json"><p id="ambient-feedback-state" class="hint"></p><button id="ambient-clear" type="button" data-msg="clear">피드백 제거</button>
+<button id="ambient-run" class="primary" type="button" data-msg="run">통합 분석 실행</button>
+<p id="ambient-message" role="status" class="hint"></p><hr><h2 data-msg="replay">처리 기록 재현</h2><label for="ambient-import" data-msg="import">기록 JSON 가져오기 (24 KiB 이하)</label><input id="ambient-import" type="file" accept=".json,application/json"><div id="ambient-replay" role="status"></div>
+</section><section class="panel context-results"><h2 data-msg="results">통합 처리 결과</h2><div id="ambient-result" aria-live="polite"></div><button id="ambient-export" type="button" disabled data-msg="export">재현 기록 JSON 저장</button>
+<label for="ambient-decision" data-msg="review">인간 검토 의견 (미인증)</label><select id="ambient-decision" disabled><option value="" data-msg="none">선택 안 함</option><option value="acknowledge_metadata" data-msg="acknowledge_metadata">등록 정보 확인</option><option value="request_more_evidence" data-msg="request_more_evidence">추가 근거 요청</option><option value="reject_suggestion" data-msg="reject_suggestion">추천 거부</option></select><button id="ambient-review" type="button" disabled data-msg="save_review">검토 기록 JSON 저장</button><p class="hint" data-msg="noapproval">기록은 인증된 승인이나 실행 권한이 아닙니다.</p></section></div></section></main><footer class="footer"><span>EQAI ECOSYSTEM · KNOWLEDGE / INTELLIGENCE / HUMAN JUDGMENT</span><span>Ambient Workspace · Read-only</span></footer></body></html>

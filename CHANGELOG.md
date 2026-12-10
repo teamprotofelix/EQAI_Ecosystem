@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0 — 2026-12-10 (proposed Ambient AI Ecosystem)
+
+- Integrate explicit work context, concept evidence retrieval, one supported rule proof and replay, and optional bounded feedback evaluation.
+- Add a trilingual, three-theme Ambient Workspace with local receipt import/export and unauthenticated human review notes.
+- Bind every receipt to the verified snapshot and engine versions; recompute the complete record before accepting replay. No auto-execution, policy activation, authenticated approval or persistent audit ledger.
+- Preserve the previous fourteen read-only MCP tools and add run_ambient and replay_ambient.
+- Add 24 unit tests, integration evaluation, receipt schema and browser checks for both snapshots; 41 public input hashes and 29 generated web files.
+
 ## 0.9.0 — 2026-12-10 (proposed Adaptive Intelligence)
 
 - Add version-bound preference pairs, disjoint training/holdout context groups, bounded per-event service score offsets and regression gating.

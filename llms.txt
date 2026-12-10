@@ -1,6 +1,6 @@
 # EQAI Ecosystem
 
-> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v0.9.0 Adaptive Intelligence release. Metadata is not authorization or live availability.
+> Central knowledge repository for EQAI, focused on examination quality, evidence, human oversight and ambient intelligence. Proposed v1.0.0 Ambient AI Ecosystem release. Metadata is not authorization or live availability.
 
 ## Core
 - [README](README.md): scope, entry points, baseline
@@ -77,3 +77,9 @@
 - [Feedback contract](standards/feedback.md): strict snapshot binding, disjoint splits, bounded candidate re-ranking and review gate.
 - [Adaptive Explorer](explorer/ADAPTIVE.md): local evaluation and unauthenticated notes, no activation.
 - [v0.9.0 release](releases/v0.9.0.md): scope and verification.
+
+## Ambient AI Ecosystem
+- [Ambient Workspace](explorer/AMBIENT.md): explicit integrated workflow and local replay.
+- [Ambient receipt](standards/ambient-receipt.md): snapshot-bound metadata only, no approval or autonomous execution.
+- [Ambient schema](standards/ambient-receipt.schema.json): envelope shape, semantic validity requires exact replay.
+- [v1.0.0 release](releases/v1.0.0.md): scope, release gates, limitations.

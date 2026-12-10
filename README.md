@@ -4,7 +4,7 @@
 
 > From AI tools to AI services. From AI services to an AI ecosystem. From an AI ecosystem to ambient intelligence.
 
-**v0.9.0 — Adaptive Intelligence | 2026-12-10 | PR proposal**
+**v1.0.0 — Ambient AI Ecosystem | 2026-12-10 | PR proposal**
 
 EQAI Ecosystem is the central knowledge repository and architectural blueprint of the Examination Quality AI (EQAI) initiative. It connects independently operated tools, research, knowledge and human oversight without consolidating their implementations into a single application.
 
@@ -45,6 +45,14 @@ EQAI 생태계는 심사품질을 중심으로 인간의 전문 지식, AI 추�
 | [AGENTS.md](AGENTS.md) | AI 개발 에이전트 지침 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 기여 및 PR 절차 |
 | [UPLOAD.md](UPLOAD.md) | PR 파일 업로드 및 로컬 검증 |
+
+## v1.0.0 Ambient AI Ecosystem
+
+통합 업무 지원 화면은 명시적으로 선택한 업무 이벤트와 선택적 관심 노드를 기반으로 기존 Context 추천, 관련 개념의 근거 검색, 우선 적용 가능 규칙의 증명 생성 및 재실행, 선택적 피드백 분석을 한 흐름으로 연결한다. 모든 결과는 동일한 검증된 공개/검토 스냅샷에 고정되며, 추천 관계 원본은 중복 제거한 배열에 보존하고 증명은 교환 패킷으로 보존한다. 버전과 해시가 일치하는 처리 기록만 정확하게 재현된다. 기록과 인간 검토 의견은 로컬 JSON으로 다운로드할 수 있으나 인증된 승인·감사 원장·실행 권한이 아니다. 기존 추천 정책은 변경되지 않는다. 로컬 MCP에 통합 실행 및 기록 재현 도구 2개를 추가한다(총 16개 읽기 전용 도구).
+
+v1.0.0은 **공개 메타데이터 기반의 통합 지원 프로토타입**의 정식 릴리스 목표이지 실제 업무의 자율 감시·자동 처리·공식 심사 판단을 인증한 릴리스가 아니다. 인증·권한·운영 감사·독립 성능 평가·실제 서비스 계약은 후속 별도 검토 사항이다.
+
+[Ambient Workspace](explorer/AMBIENT.md) · [처리 기록 계약](standards/ambient-receipt.md) · [v1.0.0 PR 안내](releases/v1.0.0.md)
 
 ## v0.9.0 Adaptive Intelligence
 
